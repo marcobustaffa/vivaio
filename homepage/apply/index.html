@@ -1,0 +1,432 @@
+<!doctype html>
+<html
+  lang="en"
+  data-theme="brandboard"
+  data-board="leaf"
+  data-type="modern"
+  data-mode="light"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Apply to the Vivaio community. Tell us about yourself, your work, and what you want to explore."
+    />
+    <title>Apply to Vivaio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;450;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css?v=soft-sage-v1" />
+    <script src="/page.js?v=original-natura-v1"></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="wordmark" href="/" aria-label="Vivaio home"
+        ><svg
+          class="evolution-logo board-logo"
+          viewBox="0 0 400 94"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g
+            stroke="currentColor"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
+            />
+            <path
+              d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
+              stroke="var(--signal)"
+            />
+          </g></svg
+      ></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-event" href="/event/">Events</a
+        ><a class="nav-cta" href="/apply/" aria-current="page">Apply</a>
+      </nav>
+    </header>
+    <main class="application-page">
+      <div class="application-intro">
+        <p class="application-kicker">GROW WITH VIVAIO</p>
+        <h1>A little about you.<br /><em>A world of possibilities.</em></h1>
+        <!-- application-copy:start -->
+        <p>
+          Tell us who you are, what you’ve been working on, and what you’d like
+          to explore with the community.
+        </p>
+        <p class="application-preview">
+          <strong>Membership is by application.</strong> Submit your answers,
+          confirm your email, and our team will review your application.
+          Membership requires staff approval.
+        </p>
+        <!-- application-copy:end -->
+      </div>
+      <!-- application-form:start -->
+      <div class="application-layout">
+        <aside class="application-sidebar" aria-label="Application overview">
+          <nav class="application-sections" aria-label="Application sections">
+            <a href="#about-you">About you</a>
+            <a href="#your-work">Your work</a>
+            <a href="#exploration">Exploration</a>
+            <a href="#staying-connected">Staying connected</a>
+          </nav>
+          <div class="application-progress">
+            <label for="application-progress">Required answers</label
+            ><progress id="application-progress" max="10" value="0">
+              0 of 10
+            </progress>
+            <p id="progress-text">0 of 10 complete</p>
+          </div>
+        </aside>
+        <form
+          id="application-form"
+          class="application-form"
+          onsubmit="return false;"
+        >
+          <p class="application-required">
+            Fields marked <span aria-hidden="true">*</span> are required.
+          </p>
+          <section
+            id="about-you"
+            class="application-section"
+            aria-labelledby="about-heading"
+          >
+            <h2 id="about-heading">About you</h2>
+            <div class="application-field-pair">
+              <div class="application-question" data-required>
+                <label for="full-name"
+                  >Full name <span aria-hidden="true">*</span></label
+                ><input
+                  id="full-name"
+                  name="full_name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div class="application-question" data-required>
+                <label for="email"
+                  >Email <span aria-hidden="true">*</span></label
+                ><input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+            </div>
+            <div class="application-field-pair">
+              <div class="application-question" data-required>
+                <label for="phone"
+                  >Phone number <span aria-hidden="true">*</span></label
+                ><input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+39"
+                  required
+                />
+              </div>
+              <div class="application-question" data-required>
+                <label for="linkedin"
+                  >LinkedIn profile <span aria-hidden="true">*</span></label
+                ><input
+                  id="linkedin"
+                  name="linkedin"
+                  type="url"
+                  autocomplete="url"
+                  placeholder="https://linkedin.com/in/your-name"
+                  required
+                />
+              </div>
+            </div>
+            <div class="application-question" data-required>
+              <label for="location"
+                >Where do you plan to be based?
+                <span aria-hidden="true">*</span></label
+              ><select id="location" name="location" required>
+                <option value="" disabled selected>Select your location</option>
+                <option value="padova">Padova</option>
+                <option value="other">Somewhere else</option>
+              </select>
+              <div id="location-detail" class="application-followup" hidden>
+                <label for="location-other"
+                  >City and country <span aria-hidden="true">*</span></label
+                ><input
+                  id="location-other"
+                  name="location_other"
+                  autocomplete="address-level2"
+                  disabled
+                />
+              </div>
+            </div>
+            <fieldset
+              class="application-question application-referrals"
+              data-required
+            >
+              <legend>
+                How did you find this application?
+                <span aria-hidden="true">*</span>
+              </legend>
+              <p class="field-help" id="referral-help">
+                Select all that apply.
+              </p>
+              <div class="application-options" aria-describedby="referral-help">
+                <label
+                  ><input type="checkbox" name="referral" value="member" /><span
+                    >A Vivaio member</span
+                  ></label
+                >
+                <label
+                  ><input type="checkbox" name="referral" value="team" /><span
+                    >The Vivaio team</span
+                  ></label
+                >
+                <label
+                  ><input type="checkbox" name="referral" value="friend" /><span
+                    >A friend outside the community</span
+                  ></label
+                >
+                <label
+                  ><input type="checkbox" name="referral" value="social" /><span
+                    >Social media</span
+                  ></label
+                >
+                <label
+                  ><input type="checkbox" name="referral" value="blog" /><span
+                    >Vivaio’s blog</span
+                  ></label
+                >
+                <label
+                  ><input type="checkbox" name="referral" value="event" /><span
+                    >A Vivaio event</span
+                  ></label
+                >
+                <label
+                  ><input
+                    id="referral-other-choice"
+                    type="checkbox"
+                    name="referral"
+                    value="other"
+                  /><span>Another source</span></label
+                >
+              </div>
+              <div id="referral-detail" class="application-followup" hidden>
+                <label for="referral-other"
+                  >Which source? <span aria-hidden="true">*</span></label
+                ><input id="referral-other" name="referral_other" disabled />
+              </div>
+            </fieldset>
+            <div class="application-question">
+              <label for="referral-context"
+                >Tell us a little more
+                <span class="field-optional">Optional</span></label
+              >
+              <p id="referral-context-help" class="field-help">
+                Name the person, post, event, or resource that brought you here.
+              </p>
+              <input
+                id="referral-context"
+                name="referral_context"
+                aria-describedby="referral-context-help"
+              />
+            </div>
+          </section>
+          <section
+            id="your-work"
+            class="application-section"
+            aria-labelledby="work-heading"
+          >
+            <h2 id="work-heading">Your work</h2>
+            <div class="application-question" data-required>
+              <label for="achievement"
+                >Which achievement, project, or product are you proudest of?
+                <span aria-hidden="true">*</span></label
+              >
+              <p id="achievement-help" class="field-help">
+                Add a link and a brief explanation.
+              </p>
+              <textarea
+                id="achievement"
+                name="achievement"
+                rows="5"
+                maxlength="1000"
+                required
+                aria-describedby="achievement-help achievement-count"
+              ></textarea>
+              <p
+                id="achievement-count"
+                class="character-count"
+                data-count-for="achievement"
+              >
+                0 / 1,000
+              </p>
+            </div>
+            <div class="application-question" data-required>
+              <label for="work-examples"
+                >Show us 2–3 examples of your best work
+                <span aria-hidden="true">*</span></label
+              >
+              <p id="work-examples-help" class="field-help">
+                Link to projects or experiments and explain what they reveal
+                about you.
+              </p>
+              <textarea
+                id="work-examples"
+                name="work_examples"
+                rows="5"
+                maxlength="1000"
+                required
+                aria-describedby="work-examples-help work-examples-count"
+              ></textarea>
+              <p
+                id="work-examples-count"
+                class="character-count"
+                data-count-for="work-examples"
+              >
+                0 / 1,000
+              </p>
+            </div>
+          </section>
+          <section
+            id="exploration"
+            class="application-section"
+            aria-labelledby="exploration-heading"
+          >
+            <h2 id="exploration-heading">Room to explore</h2>
+            <div class="application-question" data-required>
+              <label for="proposal"
+                >What would you like to explore at Vivaio?
+                <span aria-hidden="true">*</span></label
+              >
+              <p id="proposal-help" class="field-help">
+                Describe your ideas or research interests, why they matter, and
+                your expected timeline.
+              </p>
+              <textarea
+                id="proposal"
+                name="proposal"
+                rows="6"
+                required
+                aria-describedby="proposal-help"
+              ></textarea>
+            </div>
+            <div class="application-question" data-required>
+              <label for="availability"
+                >Could you participate full-time within the next three months?
+                <span aria-hidden="true">*</span></label
+              ><input id="availability" name="availability" required />
+            </div>
+            <div class="application-question">
+              <label for="collaborators"
+                >Who are you currently collaborating with?
+                <span class="field-optional">Optional</span></label
+              >
+              <p id="collaborators-help" class="field-help">
+                Include their email, LinkedIn, and whether they’re also
+                applying. Leave blank if you’re exploring independently.
+              </p>
+              <textarea
+                id="collaborators"
+                name="collaborators"
+                rows="4"
+                aria-describedby="collaborators-help"
+              ></textarea>
+            </div>
+          </section>
+          <section
+            id="staying-connected"
+            class="application-section"
+            aria-labelledby="closing-heading"
+          >
+            <h2 id="closing-heading">Staying connected</h2>
+            <div class="application-question">
+              <label class="application-opt-in"
+                ><input type="checkbox" name="updates" id="updates" /><span
+                  >Keep me informed about Vivaio events, news, and
+                  opportunities, regardless of the application outcome.</span
+                ></label
+              >
+            </div>
+            <div class="application-question">
+              <label for="additional"
+                >Is there anything else you’d like to share?
+                <span class="field-optional">Optional</span></label
+              ><textarea id="additional" name="additional" rows="4"></textarea>
+            </div>
+          </section>
+          <div class="application-actions">
+            <button type="button" id="check-application">
+              Submit application</button
+            ><button
+              type="button"
+              id="resend-confirmation"
+              class="application-clear"
+              hidden
+            >
+              Resend confirmation email</button
+            ><button type="reset" class="application-clear">
+              Clear answers
+            </button>
+            <p class="application-disclaimer">
+              You’ll receive a link to confirm your email. Confirmation is
+              required before staff can review or approve your application.
+            </p>
+            <p
+              id="application-status"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              hidden
+            ></p>
+          </div>
+          <noscript
+            ><p>Enable JavaScript to submit your application.</p></noscript
+          >
+        </form>
+      </div>
+      <!-- application-form:end -->
+    </main>
+    <footer>
+      <a class="wordmark" href="/" aria-label="Vivaio home"
+        ><svg
+          class="evolution-logo board-logo"
+          viewBox="0 0 400 94"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g
+            stroke="currentColor"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
+            />
+            <path
+              d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
+              stroke="var(--signal)"
+            />
+          </g></svg></a
+      ><span>A little room to grow.</span
+      ><span>Made of people. Rooted in Padova.</span
+      ><a href="/">Back to the top ↑</a>
+    </footer>
+    <!-- application-script:start -->
+    <script src="/apply/application.js"></script>
+    <!-- application-script:end -->
+  </body>
+</html>

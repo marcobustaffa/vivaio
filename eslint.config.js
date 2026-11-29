@@ -6,11 +6,21 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', 'supabase/.temp', 'supabase/.branches']),
+  globalIgnores([
+    'dist',
+    'netlify-public',
+    'coverage',
+    'supabase/.temp',
+    'supabase/.branches',
+  ]),
   {
     files: ['**/*.{js,mjs}'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ['homepage/**/*.js'],
+    languageOptions: { globals: globals.browser, sourceType: 'script' },
   },
   {
     files: ['**/*.{ts,tsx}'],

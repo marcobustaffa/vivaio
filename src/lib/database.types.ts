@@ -9,13 +9,191 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never;
+      application_email_tokens: {
+        Row: {
+          token_hash: string;
+          application_id: string;
+          email: string;
+          created_at: string;
+          expires_at: string;
+          sent_at: string | null;
+          consumed_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          token_hash: string;
+          application_id: string;
+          email: string;
+          created_at?: string;
+          expires_at?: string;
+          sent_at?: string | null;
+          consumed_at?: string | null;
+        };
+        Update: {
+          token_hash?: string;
+          application_id?: string;
+          email?: string;
+          created_at?: string;
+          expires_at?: string;
+          sent_at?: string | null;
+          consumed_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'application_email_tokens_application_id_fkey';
+            columns: ['application_id'];
+            isOneToOne: false;
+            referencedRelation: 'member_applications';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      member_applications: {
+        Row: {
+          id: string;
+          full_name: string;
+          email: string;
+          phone: string;
+          linkedin: string;
+          location: string;
+          location_other: string | null;
+          referral: string[];
+          referral_other: string | null;
+          referral_context: string | null;
+          achievement: string;
+          work_examples: string;
+          proposal: string;
+          availability: string;
+          collaborators: string | null;
+          updates: boolean;
+          additional: string | null;
+          status: string;
+          submitted_at: string;
+          updated_at: string;
+          email_verified_at: string | null;
+          reviewed_at: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          full_name: string;
+          email: string;
+          phone: string;
+          linkedin: string;
+          location: string;
+          location_other?: string | null;
+          referral: string[];
+          referral_other?: string | null;
+          referral_context?: string | null;
+          achievement: string;
+          work_examples: string;
+          proposal: string;
+          availability: string;
+          collaborators?: string | null;
+          updates?: boolean;
+          additional?: string | null;
+          status?: string;
+          submitted_at?: string;
+          updated_at?: string;
+          email_verified_at?: string | null;
+          reviewed_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          full_name?: string;
+          email?: string;
+          phone?: string;
+          linkedin?: string;
+          location?: string;
+          location_other?: string | null;
+          referral?: string[];
+          referral_other?: string | null;
+          referral_context?: string | null;
+          achievement?: string;
+          work_examples?: string;
+          proposal?: string;
+          availability?: string;
+          collaborators?: string | null;
+          updates?: boolean;
+          additional?: string | null;
+          status?: string;
+          submitted_at?: string;
+          updated_at?: string;
+          email_verified_at?: string | null;
+          reviewed_at?: string | null;
+        };
+        Relationships: [];
+      };
+      newsletter_subscriptions: {
+        Row: {
+          id: string;
+          email: string;
+          status: string;
+          signup_source: string;
+          opted_in_at: string;
+          subscribed_at: string | null;
+          unsubscribed_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: string;
+          email: string;
+          status?: string;
+          signup_source: string;
+          opted_in_at?: string;
+          subscribed_at?: string | null;
+          unsubscribed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          email?: string;
+          status?: string;
+          signup_source?: string;
+          opted_in_at?: string;
+          subscribed_at?: string | null;
+          unsubscribed_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      application_confirmation_status: {
+        Args: { p_application_id?: string; p_token_hash?: string };
+        Returns: boolean;
+      };
+      confirm_application_email: {
+        Args: { p_token_hash: string };
+        Returns: boolean;
+      };
+      issue_application_email_token: {
+        Args: { p_application_id: string; p_token_hash: string };
+        Returns: string;
+      };
+      mark_application_email_sent: {
+        Args: { p_token_hash: string };
+        Returns: undefined;
+      };
+      reissue_application_email_token: {
+        Args: { p_token_hash: string; p_previous_hash: string };
+        Returns: string;
+      };
+      request_newsletter_subscription: {
+        Args: { p_source?: string; p_email: string };
+        Returns: string;
+      };
+      submit_member_application: {
+        Args: { p_submission_id: string; p_application: Json };
+        Returns: string;
+      };
     };
     Enums: {
       [_ in never]: never;

@@ -1,6 +1,6 @@
 # Vivaio
 
-A minimal local foundation: React, strict TypeScript, Vite, Motion, and Supabase in Docker. No application tables, business features, or authentication screens are included yet. Hosted Supabase, Cloudflare, and deployment setup are deferred.
+Vivaio includes a public website in `homepage/`, its Netlify Functions, and Supabase migrations for newsletter sign-ups and membership applications. The repository also includes the React, TypeScript, Vite, and Motion starter for local development.
 
 ## Prerequisites
 
@@ -67,7 +67,7 @@ Everything prefixed with `VITE_` can appear in browser assets. Never use secret/
 
 ## Database workflow
 
-Migrations in `supabase/migrations/` are the source of truth. The directory starts empty; no application tables have been created. To add a schema change later:
+Migrations in `supabase/migrations/` are the source of truth for the application schema. To add a schema change later:
 
 ```sh
 npm run db:migration -- create_example
@@ -108,3 +108,50 @@ Use short-lived task branches from `develop`, targeting task PRs there with squa
 - **Schema/types disagree:** capture the intended schema in migrations, reset if you can discard local data, then run `npm run db:types`.
 - **Different Node version:** switch to `26.13.0` before `npm ci`.
 - **Changed Supabase configuration:** stop/start Vivaio and regenerate `.env.local` if needed. Use this repository's CLI; v2 examples may contain flags removed in v3.
+
+## Vivaio website
+
+The public-facing website lives in `homepage/`. Run `npm start` and open
+<http://127.0.0.1:4173> to preview it. Start local Supabase and apply pending
+migrations before testing newsletter sign-ups and applications. Application
+confirmation emails are captured at <http://127.0.0.1:55424>. See
+[the database guide](docs/database.md) for the schema and checks.
+
+## Production deployment
+
+Netlify builds the static pages from `homepage/` and deploys `/api/*` through
+the function in `netlify/functions/`. Import this repository into Netlify after
+pushing the deployment files. Netlify reads the build and publish settings from
+`netlify.toml`.
+
+1. Create or select the production Supabase project. Link the CLI to that
+   project's reference, preview the schema changes, and deploy the migrations.
+
+   ```sh
+   npm ci
+   npx supabase login
+   npx supabase link --project-ref <production-project-ref>
+   npx supabase db push --remote --dry-run
+   npx supabase db push --remote
+   ```
+
+2. Verify a sending domain in Resend. Keep click tracking disabled so the
+   confirmation link goes directly to Vivaio. Give its DNS records to the DNS
+   administrator alongside the site records from Netlify.
+3. In Netlify, set these environment variables for the production Functions
+   runtime and run a deploy. The build command in `netlify.toml` pauses the two forms for the initial launch. Once the production settings and email sender have been verified, remove `--pause-submissions` from the Netlify build command and redeploy.
+
+   | Variable               | Value                                                       |
+   | ---------------------- | ----------------------------------------------------------- |
+   | `SUPABASE_URL`         | The hosted project's HTTPS API URL                          |
+   | `SUPABASE_SECRET_KEY`  | Backend secret key from the production project              |
+   | `APPLICATION_BASE_URL` | The final HTTPS URL, such as `https://vivaio.space`         |
+   | `RESEND_API_KEY`       | Resend sending API key                                      |
+   | `RESEND_FROM`          | Verified sender, such as `Vivaio <hello@mail.vivaio.space>` |
+
+4. After the domain has HTTPS, use a test inbox you control to verify newsletter
+   signup, application submission, confirmation email and link, and staff review
+   in the production Supabase dashboard. Remove the synthetic entries afterward.
+
+The newsletter endpoint captures opt-ins. Newsletter campaigns are a separate
+workflow. The local preview still uses Python and Mailpit.
