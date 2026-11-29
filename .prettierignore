@@ -5,3 +5,5 @@ supabase/.temp/
 supabase/.branches/
 .env*
 package-lock.json
+
+netlify-public/

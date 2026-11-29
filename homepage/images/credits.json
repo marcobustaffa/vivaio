@@ -1,0 +1,30 @@
+[
+  {
+    "file": "people.jpg",
+    "credit": "Cherrydeck / Unsplash",
+    "source": "https://unsplash.com/photos/UpsEF48wAgk",
+    "illustrative_stock": true,
+    "bytes": 123224
+  },
+  {
+    "file": "community.jpg",
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/FXVt6t0tkmI",
+    "illustrative_stock": true,
+    "bytes": 122832
+  },
+  {
+    "file": "exploration.jpg",
+    "credit": "Vitaly Gariev / Unsplash",
+    "source": "https://unsplash.com/photos/M79HJGCKYk0",
+    "illustrative_stock": true,
+    "bytes": 138521
+  },
+  {
+    "file": "conversation.jpg",
+    "credit": "Matheus Bertelli / Pexels",
+    "source": "https://www.pexels.com/photo/18999460/",
+    "illustrative_stock": true,
+    "bytes": 173485
+  }
+]

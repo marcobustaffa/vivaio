@@ -21,7 +21,15 @@
     "db:reset": "node scripts/reset-database.mjs",
     "db:migration": "supabase migration new",
     "db:env": "node scripts/local-env.mjs",
-    "db:types": "node scripts/database-types.mjs"
+    "db:types": "node scripts/database-types.mjs",
+    "start": "python3 homepage/serve.py",
+    "db:migrate": "supabase migration up",
+    "db:test": "supabase test db",
+    "db:test:rebuild": "python3 scripts/test-db-rebuild.py",
+    "test:newsletter": "python3 -m unittest discover -s homepage/tests -p 'test_newsletter.py' && node homepage/tests/newsletter.cjs",
+    "test:newsletter:integration": "python3 scripts/test-newsletter-integration.py",
+    "test:applications": "python3 -m unittest discover -s homepage/tests -p 'test_applications.py' && node homepage/tests/applications.cjs",
+    "test:applications:integration": "python3 scripts/test-application-integration.py"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",

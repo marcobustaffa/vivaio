@@ -10,3 +10,6 @@ supabase/.branches/
 .DS_Store
 *.local
 *.log
+
+netlify-public/
+__pycache__/
