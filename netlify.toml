@@ -1,0 +1,8 @@
+[build]
+  command = "node scripts/build-netlify.mjs --pause-submissions"
+  publish = "netlify-public"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"

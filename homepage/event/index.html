@@ -1,0 +1,261 @@
+<!doctype html>
+<html
+  lang="en"
+  data-theme="brandboard"
+  data-board="leaf"
+  data-type="modern"
+  data-mode="light"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Explore upcoming and past Vivaio events, from our launch night to the next gathering on 3 December 2026."
+    />
+    <title>Vivaio events</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;450;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css?v=event-list-v1" />
+    <script src="/page.js?v=original-natura-v1"></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="wordmark" href="/" aria-label="Vivaio home"
+        ><svg
+          class="evolution-logo board-logo"
+          viewBox="0 0 400 94"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g
+            stroke="currentColor"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
+            />
+            <path
+              d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
+              stroke="var(--signal)"
+            />
+          </g></svg
+      ></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-event" href="/event/" aria-current="page">Events</a
+        ><a class="nav-cta" href="/apply/">Apply</a>
+      </nav>
+    </header>
+    <main class="events-page">
+      <header class="events-intro">
+        <h1>Events</h1>
+        <p>Conversations, workshops, and people worth meeting.</p>
+      </header>
+      <div class="event-filters" role="tablist" aria-label="Event dates">
+        <button
+          id="upcoming-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="upcoming-panel"
+          data-event-filter="upcoming"
+        >
+          Upcoming</button
+        ><span aria-hidden="true">/</span
+        ><button
+          id="past-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="past-panel"
+          data-event-filter="past"
+        >
+          Past
+        </button>
+      </div>
+      <section
+        id="upcoming-panel"
+        class="events-panel"
+        role="tabpanel"
+        aria-labelledby="upcoming-tab"
+        tabindex="0"
+        data-event-panel="upcoming"
+      >
+        <h2 class="events-panel-heading">Upcoming events</h2>
+        <ol class="event-list" data-event-list="upcoming">
+          <li
+            class="event-row"
+            id="december-2026"
+            data-event-start="2026-12-03T18:00:00+01:00"
+            data-event-end="2026-12-03T23:59:59+01:00"
+          >
+            <div class="event-date">
+              <time datetime="2026-12-03">Dec 3</time><span>Thursday</span>
+            </div>
+            <article
+              class="event-card event-card-with-poster"
+              aria-labelledby="december-2026-title"
+            >
+              <div class="event-copy">
+                <h3 id="december-2026-title">Vivaio Talks</h3>
+                <p class="event-description">
+                  Talks, startup stories, and networking with Fabio d’Alessi,
+                  CIO at M31 Incubator.
+                </p>
+                <div class="event-meta">
+                  <time datetime="2026-12-03">December 3, 2026</time
+                  ><span>Metodo Zero · Padova</span
+                  ><span>18:00 · Padova time</span
+                  ><span>Free entry · Registration required</span>
+                </div>
+                <a
+                  class="event-updates"
+                  href="https://www.instagram.com/vivaio.pd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Register via Instagram DM @vivaio.pd</a
+                >
+              </div>
+              <a
+                class="event-poster"
+                href="/images/vivaio-talks-2026-12-03.jpg"
+                target="_blank"
+                rel="noopener"
+                aria-label="View the full Vivaio Talks poster (opens in a new tab)"
+                ><img
+                  src="/images/vivaio-talks-2026-12-03.jpg"
+                  width="1055"
+                  height="1491"
+                  alt="Vivaio Talks poster: 3 December 2026, 18:00, Metodo Zero, Padova."
+                  decoding="async"
+              /></a>
+            </article>
+          </li>
+        </ol>
+        <p class="events-empty" data-event-empty="upcoming" hidden>
+          There are no upcoming events to share just yet.
+          <a href="/#join">Stay in the loop</a> for the next announcement.
+        </p>
+      </section>
+      <section
+        id="past-panel"
+        class="events-panel"
+        role="tabpanel"
+        aria-labelledby="past-tab"
+        tabindex="0"
+        data-event-panel="past"
+      >
+        <h2 class="events-panel-heading">Past events</h2>
+        <ol class="event-list" data-event-list="past">
+          <li
+            class="event-row"
+            id="dead-startup-society"
+            data-event-start="2026-10-28T18:30:00+01:00"
+            data-event-end="2026-10-28T23:59:59+01:00"
+          >
+            <div class="event-date">
+              <time datetime="2026-10-28">Oct 28</time><span>Wednesday</span>
+            </div>
+            <article
+              class="event-card"
+              aria-labelledby="dead-startup-society-title"
+            >
+              <div class="event-copy">
+                <h3 id="dead-startup-society-title">Dead Startup Society</h3>
+                <p class="event-description">
+                  Founders share their stories of failure. Unfiltered
+                  conversations, hard questions, and unexpected encounters.
+                </p>
+                <div class="event-meta">
+                  <time datetime="2026-10-28">October 28, 2026</time
+                  ><span>Le Village by CA Triveneto</span
+                  ><span>18:30 · Padova time</span>
+                </div>
+              </div>
+              <div class="event-art event-art-society" aria-hidden="true">
+                <span>VIVAIO</span
+                ><strong>Dead<br />Startup<br />Society</strong
+                ><span>28 OCTOBER 2026</span>
+              </div>
+            </article>
+          </li>
+          <li
+            class="event-row"
+            id="launch-night"
+            data-event-start="2026-09-22T18:30:00+02:00"
+            data-event-end="2026-09-22T20:00:00+02:00"
+          >
+            <div class="event-date">
+              <time datetime="2026-09-22">Sep 22</time><span>Tuesday</span>
+            </div>
+            <article class="event-card" aria-labelledby="launch-night-title">
+              <div class="event-copy">
+                <h3 id="launch-night-title">
+                  Student Entrepreneurs Club — Launch Night
+                </h3>
+                <p class="event-description">
+                  Our launch night introduced the club and brought students
+                  together to meet and talk about entrepreneurship.
+                </p>
+                <div class="event-meta">
+                  <time datetime="2026-09-22">September 22, 2026</time
+                  ><span>Le Village by CA Triveneto, Padova</span
+                  ><span>18:30–20:00 · Padova time</span>
+                </div>
+              </div>
+              <div class="event-art event-art-launch" aria-hidden="true">
+                <span>WHERE IT ALL STARTED</span
+                ><strong>Launch<br />Night</strong
+                ><span>22 SEPTEMBER 2026</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+        <p class="events-empty" data-event-empty="past" hidden>
+          Our story is just getting started. Past events will appear here.
+        </p>
+      </section>
+      <div class="events-newsletter">
+        <p>Hear about what’s next.</p>
+        <a href="/#join">Stay in the loop</a
+        ><span>Event updates, separate from membership.</span>
+      </div>
+    </main>
+    <footer>
+      <a class="wordmark" href="/" aria-label="Vivaio home"
+        ><svg
+          class="evolution-logo board-logo"
+          viewBox="0 0 400 94"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g
+            stroke="currentColor"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
+            />
+            <path
+              d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
+              stroke="var(--signal)"
+            />
+          </g></svg></a
+      ><span>A little room to grow.</span
+      ><span>Made of people. Rooted in Padova.</span
+      ><a href="/">Back to the top ↑</a>
+    </footer>
+    <script src="/event/events.js?v=event-list-v1"></script>
+  </body>
+</html>

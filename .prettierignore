@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+supabase/.temp/
+supabase/.branches/
+.env*
+package-lock.json
+
+netlify-public/
