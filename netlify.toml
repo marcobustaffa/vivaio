@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/build-netlify.mjs --pause-submissions"
+  command = "node scripts/build-netlify.mjs"
   publish = "netlify-public"
 
 [[headers]]
