@@ -87,6 +87,8 @@ Application functions trim text and convert empty optional answers to NULL.
 or `withdrawn`. `email_verified_at` records email confirmation independently.
 The database rejects `in_review` or `accepted` for an unverified email.
 `reviewed_at` records the latest change to in-review/accepted/rejected.
+`staff_notified_at` and `outcome_notified_at` record when the notification emails
+below were accepted by Resend (see "Application notifications").
 Change review status through Studio/administrative SQL; confirmation never approves
 membership. Accepted applications represent approved members for this version. Each
 application is independent; there is no email uniqueness constraint or mandatory
@@ -244,9 +246,9 @@ alone cannot query status. Receipts use a scoped HMAC with the server credential
 no new browser-visible database access is granted. Status requests have a
 separate local limit of 120/minute so polling does not consume submission limits.
 
-There is no public approve/reject endpoint, no applicant login, and no approval
-notification email in this version. Studio/database administrators are the staff
-operators. The newsletter remains immediately subscribed on signup, including
+There is no public approve/reject endpoint and no applicant login. Studio/database
+administrators are the staff operators. In production, staff and applicants are
+emailed as described in "Application notifications" below. The newsletter remains immediately subscribed on signup, including
 an application's explicit updates opt-in; this is separate from membership
 verification and approval.
 
@@ -256,6 +258,41 @@ captured confirmation mail, expiry/resend, verification and staff approval; it
 removes only its generated application/tokens and captured messages. Database
 tests also cover expiry, single-use tokens, resend cooldown, role restrictions,
 review gating and clean rebuilds.
+
+## Application notifications
+
+The scheduled Netlify Function `netlify/functions/application-notifications.mjs`
+runs every 5 minutes on the published production deploy. Scheduled functions do
+not accept web requests. Each run reads both queues through the service-only
+`pending_application_notifications(p_limit)` function (up to `p_limit` rows per
+queue, 5 per run), sends each email through Resend, and only after Resend accepts
+it calls `mark_application_notified(p_application_id, p_kind)` with `staff` or
+`outcome`. A failed send stays queued and is retried on the next run. Resend
+`Idempotency-Key` headers (kept by Resend for 24 hours) stop overlapping runs, or
+a send whose marking failed, from emailing twice.
+
+- **Staff**: one email to `STAFF_NOTIFICATION_EMAIL` when an application's email
+  becomes confirmed. It contains the name, email, location, and submission and
+  confirmation times, never the free-text answers. Without that variable, staff
+  rows are skipped and stay queued.
+- **Outcome**: one email to the applicant once `status` is `accepted` or
+  `rejected` and `reviewed_at` is at least 10 minutes old. Changing the status
+  within those 10 minutes undoes the decision; a new decision restarts the
+  window. Only verified addresses are emailed, so a rejection of an unconfirmed
+  application is never sent. Each application gets at most one outcome email:
+  later status changes send nothing, so follow up manually when
+  `reviewed_at` is later than `outcome_notified_at`.
+
+The migration `20261130152313_application_notifications` marks every application
+already confirmed, accepted, or rejected at migration time as notified, so it
+never emails historical rows. It also lets identical submission retries ignore
+the new timestamps. The rebuild test checks this backfill with pre-existing rows.
+
+Locally there is no scheduler: the Python preview server and Mailpit flow are
+unchanged and send no notification emails. The function only works against an
+HTTPS Supabase API, so it fails closed against the local stack. `npm test` covers
+it with mocked Supabase and Resend requests, and the database tests cover the
+queues, undo window, marking, and privileges.
 
 ## Later hosted deployment
 

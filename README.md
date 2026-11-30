@@ -149,6 +149,17 @@ pushing the deployment files. Netlify reads the build and publish settings from
    | `RESEND_API_KEY`       | Resend sending API key                                      |
    | `RESEND_FROM`          | Verified sender, such as `Vivaio <hello@mail.vivaio.space>` |
 
+   `STAFF_NOTIFICATION_EMAIL` is the staff inbox for confirmed applications,
+   such as `staff@vivaio.studio`. Without it, staff notifications wait in the
+   queue.
+
+   The scheduled function `application-notifications` runs every 5 minutes on
+   the published deploy. It emails staff about confirmed applications and
+   emails applicants their accepted/rejected outcome 10 minutes after the
+   decision (see [Application notifications](docs/database.md#application-notifications)).
+   Push the `20261130152313_application_notifications` migration (step 1)
+   before deploying this function; until then each run fails without sending.
+
 4. After the domain has HTTPS, use a test inbox you control to verify newsletter
    signup, application submission, confirmation email and link, and staff review
    in the production Supabase dashboard. Remove the synthetic entries afterward.
