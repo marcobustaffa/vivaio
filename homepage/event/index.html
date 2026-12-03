@@ -12,7 +12,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Explore upcoming and past Vivaio events, from our launch night to the next gathering on 3 December 2026."
+      content="Explore upcoming and past Vivaio events, from our launch night to the next gathering on 10 December 2026."
     />
     <title>Vivaio events</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;450;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/style.css?v=event-list-v1" />
+    <link rel="stylesheet" href="/style.css?v=event-list-v3" />
     <script src="/page.js?v=original-natura-v1"></script>
   </head>
   <body>
@@ -94,11 +94,11 @@
           <li
             class="event-row"
             id="december-2026"
-            data-event-start="2026-12-03T18:00:00+01:00"
-            data-event-end="2026-12-03T23:59:59+01:00"
+            data-event-start="2026-12-10T18:00:00+01:00"
+            data-event-end="2026-12-10T20:00:00+01:00"
           >
             <div class="event-date">
-              <time datetime="2026-12-03">Dec 3</time><span>Thursday</span>
+              <time datetime="2026-12-10">Dec 10</time><span>Thursday</span>
             </div>
             <article
               class="event-card event-card-with-poster"
@@ -107,34 +107,43 @@
               <div class="event-copy">
                 <h3 id="december-2026-title">Vivaio Talks</h3>
                 <p class="event-description">
-                  Talks, startup stories, and networking with Fabio d’Alessi,
-                  CIO at M31 Incubator.
+                  Hear what worked, what went wrong, and what Fabio d’Alessi
+                  would do differently when building a startup. Bring your
+                  questions for the live Q&A and meet other curious builders
+                  during guided networking.
                 </p>
                 <div class="event-meta">
-                  <time datetime="2026-12-03">December 3, 2026</time
-                  ><span>Metodo Zero · Padova</span
-                  ><span>18:00 · Padova time</span
-                  ><span>Free entry · Registration required</span>
+                  <time datetime="2026-12-10">December 10, 2026</time
+                  ><span>Metodo Zero · Padova</span>
+                  <span>
+                    <time datetime="2026-12-10T18:00:00+01:00">18:00</time
+                    >–<time datetime="2026-12-10T20:00:00+01:00">20:00</time> ·
+                    Padova time
+                  </span>
+                  <span
+                    >Guest: Fabio d’Alessi · CIO and co-founder of M31
+                    Incubator</span
+                  >
+                  <span>Free entry · Registration required</span>
                 </div>
                 <a
                   class="event-updates"
-                  href="https://www.instagram.com/vivaio.pd/"
+                  href="https://luma.com/2jeo6pls"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Register via Instagram DM @vivaio.pd</a
+                  >Register on Luma</a
                 >
               </div>
               <a
                 class="event-poster"
-                href="/images/vivaio-talks-2026-12-03.jpg"
-                target="_blank"
-                rel="noopener"
-                aria-label="View the full Vivaio Talks poster (opens in a new tab)"
+                href="/images/vivaio-talks-2026-12-10.jpg"
+                aria-haspopup="dialog"
+                aria-label="View the full Vivaio Talks poster"
                 ><img
-                  src="/images/vivaio-talks-2026-12-03.jpg"
-                  width="1055"
-                  height="1491"
-                  alt="Vivaio Talks poster: 3 December 2026, 18:00, Metodo Zero, Padova."
+                  src="/images/vivaio-talks-2026-12-10.jpg"
+                  width="1254"
+                  height="1254"
+                  alt="Vivaio Talks poster: 10 December 2026, 18:00, Metodo Zero, Padova."
                   decoding="async"
               /></a>
             </article>
@@ -256,6 +265,11 @@
       ><span>Made of people. Rooted in Padova.</span
       ><a href="/">Back to the top ↑</a>
     </footer>
-    <script src="/event/events.js?v=event-list-v1"></script>
+    <dialog
+      class="event-poster-preview"
+      aria-label="Event poster preview"
+      closedby="any"
+    ></dialog>
+    <script src="/event/events.js?v=event-list-v3"></script>
   </body>
 </html>

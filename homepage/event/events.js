@@ -76,3 +76,27 @@ if (eventPage && eventTabs.length) {
     revealLinkedEvent();
   });
 }
+
+const posterPreview = document.querySelector('.event-poster-preview');
+
+if (typeof posterPreview?.showModal === 'function') {
+  if (!('closedBy' in posterPreview)) {
+    posterPreview.addEventListener('click', (event) => {
+      if (event.target === posterPreview) posterPreview.close();
+    });
+  }
+
+  document.querySelectorAll('.event-poster').forEach((poster) => {
+    poster.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      event.preventDefault();
+
+      const image = poster.querySelector('img').cloneNode();
+      image.src = poster.href;
+      posterPreview.replaceChildren(image);
+      poster.focus({ preventScroll: true });
+      posterPreview.showModal();
+    });
+  });
+}

@@ -3117,6 +3117,9 @@ html[data-mode='dark'] .newsletter {
   border-radius: 50%;
   box-shadow: 0 0 0 5px var(--paper);
 }
+[data-event-list='upcoming'] > .event-row:first-child::before {
+  background: var(--accent);
+}
 .event-date {
   padding-top: 2px;
   line-height: 1.4;
@@ -3415,6 +3418,7 @@ html .header .nav-cta:hover,
   border-radius: 4px;
   overflow: hidden;
   background: #050505;
+  cursor: zoom-in;
 }
 .event-poster img {
   display: block;
@@ -3425,6 +3429,65 @@ html .header .nav-cta:hover,
   outline: 2px solid var(--ink);
   outline-offset: 5px;
 }
+.event-poster-preview {
+  width: max-content;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+.event-poster-preview::backdrop {
+  background: rgb(5 5 5 / 48%);
+  backdrop-filter: blur(5px);
+}
+html:has(.event-poster-preview[open]) {
+  overflow: hidden;
+}
+.event-poster-preview img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  border-radius: 8px;
+  box-shadow: 0 20px 70px rgb(0 0 0 / 30%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .event-poster-preview {
+    opacity: 0;
+    scale: 0.985;
+    transition:
+      opacity 200ms ease,
+      scale 240ms ease,
+      display 240ms allow-discrete,
+      overlay 240ms allow-discrete;
+  }
+  .event-poster-preview::backdrop {
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      display 240ms allow-discrete;
+  }
+  .event-poster-preview[open] {
+    opacity: 1;
+    scale: 1;
+  }
+  .event-poster-preview[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .event-poster-preview[open] {
+      opacity: 0;
+      scale: 0.985;
+    }
+    .event-poster-preview[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
 @media (max-width: 620px) {
   .event-card-with-poster {
     flex-direction: column;
@@ -3433,6 +3496,5 @@ html .header .nav-cta:hover,
   .event-card-with-poster .event-poster {
     order: -1;
     width: min(100%, 260px);
-    align-self: center;
   }
 }
