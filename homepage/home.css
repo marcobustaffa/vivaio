@@ -281,16 +281,17 @@
   background: var(--studio);
   font-weight: 600;
 }
-.community-apply span {
+.community-apply .arrow-icon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
   color: var(--lime);
-  font-size: 1.2rem;
-  line-height: 1;
 }
 .community-apply:hover {
   color: var(--studio);
   background: var(--lime);
 }
-.community-apply:hover span {
+.community-apply:hover .arrow-icon {
   color: inherit;
 }
 .community-stories {
