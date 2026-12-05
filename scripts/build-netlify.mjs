@@ -11,6 +11,10 @@ const output = new URL('../netlify-public/', import.meta.url);
 const publicPaths = [
   'index.html',
   'style.css',
+  'home.css',
+  'community-pages.css',
+  'reveal.js',
+  'community.js',
   'script.js',
   'happenings.js',
   'newsletter.js',

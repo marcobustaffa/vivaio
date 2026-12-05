@@ -9,7 +9,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#101810" />
     <meta
       name="description"
       content="Explore upcoming and past Vivaio events, from our launch night to the next gathering on 10 December 2026."
@@ -22,42 +22,61 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/style.css?v=event-list-v3" />
+    <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/community-pages.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
     <script src="/page.js?v=original-natura-v1"></script>
   </head>
-  <body>
-    <header class="header">
-      <a class="wordmark" href="/" aria-label="Vivaio home"
-        ><svg
-          class="evolution-logo board-logo"
-          viewBox="0 0 400 94"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <g
-            stroke="currentColor"
-            stroke-width="5.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+  <body class="vivaio-site inside-page events-edition">
+    <div class="site-masthead">
+      <header class="header">
+        <a class="wordmark" href="/" aria-label="Vivaio home"
+          ><svg
+            class="evolution-logo board-logo"
+            viewBox="0 0 400 94"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
-            <path
-              d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
-            />
-            <path
-              d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
-              stroke="var(--signal)"
-            />
-          </g></svg
-      ></a>
-      <nav aria-label="Main navigation">
-        <a class="nav-event" href="/event/" aria-current="page">Events</a
-        ><a class="nav-cta" href="/apply/">Apply</a>
-      </nav>
-    </header>
+            <g
+              stroke="currentColor"
+              stroke-width="5.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
+              />
+              <path
+                d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
+                stroke="var(--signal)"
+              />
+            </g></svg
+        ></a>
+        <nav aria-label="Main navigation">
+          <a class="nav-event" href="/event/" aria-current="page">Events</a
+          ><a class="nav-cta" href="/apply/">Apply</a>
+        </nav>
+      </header>
+    </div>
     <main class="events-page">
       <header class="events-intro">
-        <h1>Events</h1>
-        <p>Conversations, workshops, and people worth meeting.</p>
+        <div class="events-intro-copy">
+          <h1 data-reveal="letters">Vivaio events.</h1>
+          <p data-reveal="words" data-reveal-offset="350">
+            Meet the people behind the projects. Bring a question to a founder
+            talk, or work through an idea together in Padova.
+          </p>
+        </div>
+        <img
+          class="events-intro-photo"
+          src="/images/conversation.jpg"
+          width="1200"
+          height="1800"
+          alt=""
+        />
       </header>
       <div class="event-filters" role="tablist" aria-label="Event dates">
         <button
@@ -69,7 +88,6 @@
           data-event-filter="upcoming"
         >
           Upcoming</button
-        ><span aria-hidden="true">/</span
         ><button
           id="past-tab"
           type="button"
@@ -261,15 +279,16 @@
               stroke="var(--signal)"
             />
           </g></svg></a
-      ><span>A little room to grow.</span
+      ><span>A place to grow into what’s next.</span
       ><span>Made of people. Rooted in Padova.</span
-      ><a href="/">Back to the top ↑</a>
+      ><a href="#">Back to the top ↑</a>
     </footer>
     <dialog
       class="event-poster-preview"
       aria-label="Event poster preview"
       closedby="any"
     ></dialog>
+    <script src="/reveal.js"></script>
     <script src="/event/events.js?v=event-list-v3"></script>
   </body>
 </html>
