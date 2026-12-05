@@ -1,7 +1,8 @@
 # Notion application sync
 
 Confirmed member applications are copied to the **Candidature** database on the
-Notion page _Vivaio — Applications_. Supabase stays the source of truth.
+page _Vivaio — Applications_, in the **Membership** teamspace of the **Vivaio**
+Notion workspace. Supabase stays the source of truth.
 
 ## How it works
 
@@ -24,7 +25,7 @@ Notion page _Vivaio — Applications_. Supabase stays the source of truth.
 ## Setup
 
 1. **Notion integration.** At <https://www.notion.so/profile/integrations>, create
-   an internal integration for the Vivaio workspace with the _Read content_ and
+   an internal integration (API connection, not OAuth) for the Vivaio workspace with the _Read content_ and
    _Insert content_ capabilities. Copy its secret.
 2. **Connect the page.** On _Vivaio — Applications_, open `•••` → _Connections_
    and add the integration. Share the page with the team.
@@ -33,12 +34,18 @@ Notion page _Vivaio — Applications_. Supabase stays the source of truth.
    Supabase project.
 4. **Netlify environment variables** (Functions scope):
    - `NOTION_TOKEN`: the integration secret.
-   - `NOTION_DATA_SOURCE_ID`: `42d1140a-76f9-81e5-a47c-000bdb4906b7`.
+   - `NOTION_DATA_SOURCE_ID`: the ID of the Candidature data source. In Notion,
+     open the database title → `•••` → _Manage data sources_ → `•••` → _Copy data
+     source ID_. A `collection://` prefix is accepted.
    - `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are already used by the
      submissions function.
 5. **Deploy.** After the production deploy, existing confirmed applications
    appear within a few runs. Check _Netlify → Logs → Functions → notion-sync_ for
    errors.
 
-If you rename a Notion property, rename it in `netlify/notion-applications.mjs`
-too. Adding new properties or views in Notion needs no code change.
+The sync writes to these properties, which must keep their names and types:
+`Nome` (title), `Stato` (select with a `Nuova` option), `Ricevuta il` (date),
+`Email` (email), `Telefono` (phone), `LinkedIn` (URL), `Base` (text),
+`Full-time entro 3 mesi` (text), `Come ci ha conosciuto` (multi-select),
+`Newsletter` (checkbox) and `Application ID` (text). If you rename one, rename it
+in `netlify/notion-applications.mjs` too. Adding new properties or views in Notion needs no code change.
