@@ -489,6 +489,10 @@ html[data-motion='off'] .reveal-text .reveal-unit {
   .home-hero {
     min-height: calc(100svh - 66px);
   }
+  .home-page .home-hero h1 {
+    line-height: 1.28;
+    letter-spacing: -0.03em;
+  }
   .hero-foot p {
     font-size: 0.74rem;
   }
