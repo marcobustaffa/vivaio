@@ -1527,6 +1527,11 @@ html[data-motion='off'] .headline-underline path {
   text-underline-offset: 4px;
   margin-bottom: 7px;
 }
+#board-reference .arrow-icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
 #board-description {
   min-height: 30px;
   line-height: 1.5;
