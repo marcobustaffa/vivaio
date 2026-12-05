@@ -11,32 +11,32 @@ export type Database = {
     Tables: {
       application_email_tokens: {
         Row: {
-          token_hash: string;
           application_id: string;
-          email: string;
+          consumed_at: string | null;
           created_at: string;
+          email: string;
           expires_at: string;
           sent_at: string | null;
-          consumed_at: string | null;
+          token_hash: string;
         };
         ComputedFields: never;
         Insert: {
-          token_hash: string;
           application_id: string;
-          email: string;
+          consumed_at?: string | null;
           created_at?: string;
+          email: string;
           expires_at?: string;
           sent_at?: string | null;
-          consumed_at?: string | null;
+          token_hash: string;
         };
         Update: {
-          token_hash?: string;
           application_id?: string;
-          email?: string;
+          consumed_at?: string | null;
           created_at?: string;
+          email?: string;
           expires_at?: string;
           sent_at?: string | null;
-          consumed_at?: string | null;
+          token_hash?: string;
         };
         Relationships: [
           {
@@ -48,115 +48,142 @@ export type Database = {
           },
         ];
       };
-      member_applications: {
+      application_notion_pages: {
         Row: {
-          id: string;
-          full_name: string;
-          email: string;
-          phone: string;
-          linkedin: string;
-          location: string;
-          location_other: string | null;
-          referral: string[];
-          referral_other: string | null;
-          referral_context: string | null;
-          achievement: string;
-          work_examples: string;
-          proposal: string;
-          availability: string;
-          collaborators: string | null;
-          updates: boolean;
-          additional: string | null;
-          status: string;
-          submitted_at: string;
-          updated_at: string;
-          email_verified_at: string | null;
-          reviewed_at: string | null;
+          application_id: string;
+          notion_page_id: string;
+          synced_at: string;
         };
         ComputedFields: never;
         Insert: {
-          id?: string;
-          full_name: string;
+          application_id: string;
+          notion_page_id: string;
+          synced_at?: string;
+        };
+        Update: {
+          application_id?: string;
+          notion_page_id?: string;
+          synced_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'application_notion_pages_application_id_fkey';
+            columns: ['application_id'];
+            isOneToOne: true;
+            referencedRelation: 'member_applications';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      member_applications: {
+        Row: {
+          achievement: string;
+          additional: string | null;
+          availability: string;
+          collaborators: string | null;
           email: string;
+          email_verified_at: string | null;
+          full_name: string;
+          id: string;
+          linkedin: string;
+          location: string;
+          location_other: string | null;
           phone: string;
+          proposal: string;
+          referral: string[];
+          referral_context: string | null;
+          referral_other: string | null;
+          reviewed_at: string | null;
+          status: string;
+          submitted_at: string;
+          updated_at: string;
+          updates: boolean;
+          work_examples: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          achievement: string;
+          additional?: string | null;
+          availability: string;
+          collaborators?: string | null;
+          email: string;
+          email_verified_at?: string | null;
+          full_name: string;
+          id?: string;
           linkedin: string;
           location: string;
           location_other?: string | null;
-          referral: string[];
-          referral_other?: string | null;
-          referral_context?: string | null;
-          achievement: string;
-          work_examples: string;
+          phone: string;
           proposal: string;
-          availability: string;
-          collaborators?: string | null;
-          updates?: boolean;
-          additional?: string | null;
+          referral: string[];
+          referral_context?: string | null;
+          referral_other?: string | null;
+          reviewed_at?: string | null;
           status?: string;
           submitted_at?: string;
           updated_at?: string;
-          email_verified_at?: string | null;
-          reviewed_at?: string | null;
+          updates?: boolean;
+          work_examples: string;
         };
         Update: {
-          id?: string;
-          full_name?: string;
+          achievement?: string;
+          additional?: string | null;
+          availability?: string;
+          collaborators?: string | null;
           email?: string;
-          phone?: string;
+          email_verified_at?: string | null;
+          full_name?: string;
+          id?: string;
           linkedin?: string;
           location?: string;
           location_other?: string | null;
-          referral?: string[];
-          referral_other?: string | null;
-          referral_context?: string | null;
-          achievement?: string;
-          work_examples?: string;
+          phone?: string;
           proposal?: string;
-          availability?: string;
-          collaborators?: string | null;
-          updates?: boolean;
-          additional?: string | null;
+          referral?: string[];
+          referral_context?: string | null;
+          referral_other?: string | null;
+          reviewed_at?: string | null;
           status?: string;
           submitted_at?: string;
           updated_at?: string;
-          email_verified_at?: string | null;
-          reviewed_at?: string | null;
+          updates?: boolean;
+          work_examples?: string;
         };
         Relationships: [];
       };
       newsletter_subscriptions: {
         Row: {
-          id: string;
+          created_at: string;
           email: string;
-          status: string;
-          signup_source: string;
+          id: string;
           opted_in_at: string;
+          signup_source: string;
+          status: string;
           subscribed_at: string | null;
           unsubscribed_at: string | null;
-          created_at: string;
           updated_at: string;
         };
         ComputedFields: never;
         Insert: {
-          id?: string;
+          created_at?: string;
           email: string;
-          status?: string;
-          signup_source: string;
+          id?: string;
           opted_in_at?: string;
+          signup_source: string;
+          status?: string;
           subscribed_at?: string | null;
           unsubscribed_at?: string | null;
-          created_at?: string;
           updated_at?: string;
         };
         Update: {
-          id?: string;
+          created_at?: string;
           email?: string;
-          status?: string;
-          signup_source?: string;
+          id?: string;
           opted_in_at?: string;
+          signup_source?: string;
+          status?: string;
           subscribed_at?: string | null;
           unsubscribed_at?: string | null;
-          created_at?: string;
           updated_at?: string;
         };
         Relationships: [];
@@ -182,16 +209,53 @@ export type Database = {
         Args: { p_token_hash: string };
         Returns: undefined;
       };
+      mark_application_notion_synced: {
+        Args: { p_application_id: string; p_notion_page_id: string };
+        Returns: boolean;
+      };
+      pending_notion_applications: {
+        Args: { p_limit?: number };
+        Returns: {
+          achievement: string;
+          additional: string | null;
+          availability: string;
+          collaborators: string | null;
+          email: string;
+          email_verified_at: string | null;
+          full_name: string;
+          id: string;
+          linkedin: string;
+          location: string;
+          location_other: string | null;
+          phone: string;
+          proposal: string;
+          referral: string[];
+          referral_context: string | null;
+          referral_other: string | null;
+          reviewed_at: string | null;
+          status: string;
+          submitted_at: string;
+          updated_at: string;
+          updates: boolean;
+          work_examples: string;
+        }[];
+        SetofOptions: {
+          from: '*';
+          to: 'member_applications';
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
       reissue_application_email_token: {
-        Args: { p_token_hash: string; p_previous_hash: string };
+        Args: { p_previous_hash: string; p_token_hash: string };
         Returns: string;
       };
       request_newsletter_subscription: {
-        Args: { p_source?: string; p_email: string };
+        Args: { p_email: string; p_source?: string };
         Returns: string;
       };
       submit_member_application: {
-        Args: { p_submission_id: string; p_application: Json };
+        Args: { p_application: Json; p_submission_id: string };
         Returns: string;
       };
     };
