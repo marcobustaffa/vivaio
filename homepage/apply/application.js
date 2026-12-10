@@ -1,3 +1,6 @@
+const applicationItalian = document.documentElement?.lang === 'it';
+const applicationText = (en, it) => (applicationItalian ? it : en);
+
 const form = document.querySelector('#application-form');
 const referralOptions = [...form.querySelectorAll('[name="referral"]')];
 const requiredQuestions = [...form.querySelectorAll('[data-required]')];
@@ -25,12 +28,21 @@ function updateForm() {
   );
   const hasReferral = referralOptions.some((input) => input.checked);
   referralOptions[0].setCustomValidity(
-    hasReferral ? '' : 'Choose at least one way you found Vivaio.',
+    hasReferral
+      ? ''
+      : applicationText(
+          'Choose at least one way you found Vivaio.',
+          'Scegli almeno un modo in cui hai conosciuto Vivaio.',
+        ),
   );
 
   for (const counter of form.querySelectorAll('[data-count-for]')) {
     const input = document.getElementById(counter.dataset.countFor);
-    counter.textContent = `${input.value.length.toLocaleString('en')} / 1,000`;
+    // Italian groups thousands with a dot, matching the rendered page.
+    counter.textContent = applicationText(
+      `${input.value.length.toLocaleString('en')} / 1,000`,
+      `${input.value.length.toLocaleString('de')} / 1.000`,
+    );
   }
 
   const complete = requiredQuestions.filter((question) => {
@@ -45,9 +57,14 @@ function updateForm() {
   }).length;
   progress.max = requiredQuestions.length;
   progress.value = complete;
-  progress.textContent = `${complete} of ${requiredQuestions.length}`;
-  document.querySelector('#progress-text').textContent =
-    `${complete} of ${requiredQuestions.length} complete`;
+  progress.textContent = applicationText(
+    `${complete} of ${requiredQuestions.length}`,
+    `${complete} su ${requiredQuestions.length}`,
+  );
+  document.querySelector('#progress-text').textContent = applicationText(
+    `${complete} of ${requiredQuestions.length} complete`,
+    `${complete} su ${requiredQuestions.length} completate`,
+  );
 }
 
 let submitting = false;
@@ -63,8 +80,10 @@ function showConfirmed() {
   clearInterval(confirmationTimer);
   confirmationTimer = null;
   applicationStatus.hidden = false;
-  applicationStatus.textContent =
-    'Email confirmed. Your application is awaiting staff review. This confirmation does not grant membership.';
+  applicationStatus.textContent = applicationText(
+    'Email confirmed. Your application is awaiting staff review. This confirmation does not grant membership.',
+    'Email confermata. La tua candidatura è in attesa di valutazione da parte del team. La conferma non equivale all’adesione.',
+  );
 }
 async function refreshConfirmation() {
   if (!confirmationReceipt || submitting || checkingConfirmation) return;
@@ -115,8 +134,10 @@ async function checkApplication() {
   form.classList.add('was-checked');
   if (!form.reportValidity()) {
     applicationStatus.hidden = false;
-    applicationStatus.textContent =
-      'Please complete the required fields and check the highlighted answers.';
+    applicationStatus.textContent = applicationText(
+      'Please complete the required fields and check the highlighted answers.',
+      'Completa i campi obbligatori e controlla le risposte evidenziate.',
+    );
     return;
   }
   // Native required checks accept whitespace; written answers should contain content.
@@ -126,8 +147,10 @@ async function checkApplication() {
   if (emptyAnswer) {
     emptyAnswer.focus();
     applicationStatus.hidden = false;
-    applicationStatus.textContent =
-      'Please add an answer rather than leaving only spaces.';
+    applicationStatus.textContent = applicationText(
+      'Please add an answer rather than leaving only spaces.',
+      'Scrivi una risposta invece di lasciare solo spazi.',
+    );
     return;
   }
   applicationStatus.hidden = false;
@@ -158,8 +181,10 @@ async function saveApplication(payload) {
   resendButton.disabled = true;
   form.setAttribute('aria-busy', 'true');
   applicationStatus.hidden = false;
-  applicationStatus.textContent =
-    'Saving your application and sending the confirmation email…';
+  applicationStatus.textContent = applicationText(
+    'Saving your application and sending the confirmation email…',
+    'Stiamo salvando la candidatura e inviando l’email di conferma…',
+  );
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 60000);
   try {
@@ -173,12 +198,24 @@ async function saveApplication(payload) {
     if (!response.ok || result.ok !== true) {
       const message =
         response.status === 400
-          ? 'Please check your answers and try again.'
+          ? applicationText(
+              'Please check your answers and try again.',
+              'Controlla le risposte e riprova.',
+            )
           : response.status === 413
-            ? 'Your application is too long. Please shorten the written answers.'
+            ? applicationText(
+                'Your application is too long. Please shorten the written answers.',
+                'La candidatura è troppo lunga. Accorcia le risposte scritte.',
+              )
             : response.status === 429
-              ? 'Too many attempts. Please try again in a minute.'
-              : 'Your application may have been saved, but the confirmation email could not be sent. Please retry with the same answers.';
+              ? applicationText(
+                  'Too many attempts. Please try again in a minute.',
+                  'Troppi tentativi. Riprova tra un minuto.',
+                )
+              : applicationText(
+                  'Your application may have been saved, but the confirmation email could not be sent. Please retry with the same answers.',
+                  'La candidatura potrebbe essere stata salvata, ma non siamo riusciti a inviare l’email di conferma. Riprova con le stesse risposte.',
+                );
       throw new Error(message);
     }
     lastSaved = payload;
@@ -192,14 +229,22 @@ async function saveApplication(payload) {
       if (!document.hidden) refreshConfirmation();
     }, 15000);
     resendButton.hidden = false;
-    applicationStatus.textContent =
-      'Application saved. Check your inbox and confirm your email. Vivaio staff will review your application after confirmation; submitting does not grant membership. You can resend the email here if needed.';
+    applicationStatus.textContent = applicationText(
+      'Application saved. Check your inbox and confirm your email. Vivaio staff will review your application after confirmation; submitting does not grant membership. You can resend the email here if needed.',
+      'Candidatura salvata. Controlla la posta e conferma la tua email: il team di Vivaio valuterà la candidatura dopo la conferma. L’invio non equivale all’adesione. Se serve, puoi inviare di nuovo l’email da qui.',
+    );
   } catch (error) {
     applicationStatus.textContent =
       error.name === 'AbortError' || error.name === 'TypeError'
-        ? 'We couldn’t complete the request. Your answers are still here; please retry.'
+        ? applicationText(
+            'We couldn’t complete the request. Your answers are still here; please retry.',
+            'Non siamo riusciti a completare la richiesta. Le tue risposte sono ancora qui: riprova.',
+          )
         : error instanceof SyntaxError
-          ? 'The service is unavailable. Your answers are still here; please retry.'
+          ? applicationText(
+              'The service is unavailable. Your answers are still here; please retry.',
+              'Il servizio non è disponibile. Le tue risposte sono ancora qui: riprova.',
+            )
           : error.message;
   } finally {
     clearTimeout(timeout);

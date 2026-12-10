@@ -1,3 +1,5 @@
+const confirmItalian = document.documentElement?.lang === 'it';
+const confirmText = (en, it) => (confirmItalian ? it : en);
 const token = new URLSearchParams(location.hash.slice(1)).get('token');
 history.replaceState(null, '', location.pathname);
 const button = document.querySelector('#confirm-email');
@@ -15,8 +17,10 @@ function showConfirmed(notify = false) {
   button.hidden = true;
   resend.hidden = true;
   clearInterval(timer);
-  confirmationStatus.textContent =
-    'Email confirmed. Your application is awaiting staff review. This confirmation does not grant membership.';
+  confirmationStatus.textContent = confirmText(
+    'Email confirmed. Your application is awaiting staff review. This confirmation does not grant membership.',
+    'Email confermata. La tua candidatura è in attesa di valutazione da parte del team. La conferma non equivale all’adesione.',
+  );
   if (notify) channel?.postMessage('confirmed');
 }
 async function refreshConfirmation() {
@@ -43,8 +47,10 @@ async function refreshConfirmation() {
 }
 if (!token) {
   button.disabled = true;
-  confirmationStatus.textContent =
-    'Open the confirmation link in your application email to continue.';
+  confirmationStatus.textContent = confirmText(
+    'Open the confirmation link in your application email to continue.',
+    'Per continuare, apri il link di conferma nell’email della candidatura.',
+  );
 } else {
   refreshConfirmation();
   timer = setInterval(() => {
@@ -59,7 +65,10 @@ window.addEventListener('pagehide', () => {
 button.addEventListener('click', async () => {
   if (confirmed) return;
   button.disabled = true;
-  confirmationStatus.textContent = 'Confirming your email…';
+  confirmationStatus.textContent = confirmText(
+    'Confirming your email…',
+    'Stiamo confermando la tua email…',
+  );
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
@@ -73,8 +82,10 @@ button.addEventListener('click', async () => {
     if (!response.ok || result.ok !== true) {
       if (response.status === 400) {
         if (await refreshConfirmation()) return;
-        confirmationStatus.textContent =
-          'This link is invalid, expired, or already used. If you haven’t confirmed yet, request a new confirmation link below.';
+        confirmationStatus.textContent = confirmText(
+          'This link is invalid, expired, or already used. If you haven’t confirmed yet, request a new confirmation link below.',
+          'Questo link non è valido, è scaduto o è già stato usato. Se non hai ancora confermato, richiedi qui sotto un nuovo link di conferma.',
+        );
         resend.hidden = false;
         return;
       }
@@ -83,8 +94,10 @@ button.addEventListener('click', async () => {
     showConfirmed(true);
   } catch {
     if (!confirmed) {
-      confirmationStatus.textContent =
-        'We couldn’t confirm right now. Please try again.';
+      confirmationStatus.textContent = confirmText(
+        'We couldn’t confirm right now. Please try again.',
+        'Non siamo riusciti a confermare. Riprova.',
+      );
       button.disabled = false;
     }
   } finally {
@@ -107,12 +120,16 @@ resend.addEventListener('click', async () => {
     const result = await response.json();
     if (!response.ok || result.ok !== true) throw new Error();
     if (await refreshConfirmation()) return;
-    confirmationStatus.textContent =
-      'If your application still needs confirmation, a new link will be in your inbox. Please wait a minute between resend requests.';
+    confirmationStatus.textContent = confirmText(
+      'If your application still needs confirmation, a new link will be in your inbox. Please wait a minute between resend requests.',
+      'Se la candidatura deve ancora essere confermata, troverai un nuovo link nella posta. Attendi un minuto tra una richiesta e l’altra.',
+    );
   } catch {
     if (!confirmed)
-      confirmationStatus.textContent =
-        'We couldn’t request a new link. Please try again shortly.';
+      confirmationStatus.textContent = confirmText(
+        'We couldn’t request a new link. Please try again shortly.',
+        'Non siamo riusciti a richiedere un nuovo link. Riprova tra poco.',
+      );
   } finally {
     clearTimeout(timeout);
     resend.disabled = false;
