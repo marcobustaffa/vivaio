@@ -11,10 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101810" />
     <meta
+      data-i18n-attr="content:events.meta.description"
       name="description"
       content="Explore upcoming and past Vivaio events, from our launch night to the next gathering on 10 December 2026."
     />
-    <title>Vivaio events</title>
+    <title data-i18n="events.meta.title">Vivaio events</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +33,11 @@
   <body class="vivaio-site inside-page events-edition">
     <div class="site-masthead">
       <header class="header">
-        <a class="wordmark" href="/" aria-label="Vivaio home"
+        <a
+          data-i18n-attr="aria-label:nav.home"
+          class="wordmark"
+          href="/"
+          aria-label="Vivaio home"
           ><svg
             class="evolution-logo board-logo"
             viewBox="0 0 400 94"
@@ -55,17 +60,27 @@
               />
             </g></svg
         ></a>
-        <nav aria-label="Main navigation">
-          <a class="nav-event" href="/event/" aria-current="page">Events</a
-          ><a class="nav-cta" href="/apply/">Apply</a>
+        <nav data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+          <a class="nav-lang" data-lang-switch></a
+          ><a
+            data-i18n="nav.events"
+            class="nav-event"
+            href="/event/"
+            aria-current="page"
+            >Events</a
+          ><a data-i18n="nav.apply" class="nav-cta" href="/apply/">Apply</a>
         </nav>
       </header>
     </div>
     <main class="events-page">
       <header class="events-intro">
         <div class="events-intro-copy">
-          <h1 data-reveal="letters">Vivaio events.</h1>
-          <p data-reveal="words" data-reveal-offset="350">
+          <h1 data-i18n="events.title" data-reveal="letters">Vivaio events.</h1>
+          <p
+            data-i18n="events.lead"
+            data-reveal="words"
+            data-reveal-offset="350"
+          >
             Meet the people behind the projects. Bring a question to a founder
             talk, or work through an idea together in Padova.
           </p>
@@ -78,8 +93,14 @@
           alt=""
         />
       </header>
-      <div class="event-filters" role="tablist" aria-label="Event dates">
+      <div
+        data-i18n-attr="aria-label:events.tabsLabel"
+        class="event-filters"
+        role="tablist"
+        aria-label="Event dates"
+      >
         <button
+          data-i18n="events.upcoming"
           id="upcoming-tab"
           type="button"
           role="tab"
@@ -89,6 +110,7 @@
         >
           Upcoming</button
         ><button
+          data-i18n="events.past"
           id="past-tab"
           type="button"
           role="tab"
@@ -107,7 +129,9 @@
         tabindex="0"
         data-event-panel="upcoming"
       >
-        <h2 class="events-panel-heading">Upcoming events</h2>
+        <h2 data-i18n="events.upcomingTitle" class="events-panel-heading">
+          Upcoming events
+        </h2>
         <ol class="event-list" data-event-list="upcoming">
           <li
             class="event-row"
@@ -116,7 +140,9 @@
             data-event-end="2026-12-10T20:00:00+01:00"
           >
             <div class="event-date">
-              <time datetime="2026-12-10">Dec 10</time><span>Thursday</span>
+              <time data-i18n="events.talks.shortDate" datetime="2026-12-10"
+                >Dec 10</time
+              ><span data-i18n="events.talks.weekday">Thursday</span>
             </div>
             <article
               class="event-card event-card-with-poster"
@@ -124,27 +150,34 @@
             >
               <div class="event-copy">
                 <h3 id="december-2026-title">Vivaio Talks</h3>
-                <p class="event-description">
+                <p
+                  data-i18n="events.talks.description"
+                  class="event-description"
+                >
                   Hear what worked, what went wrong, and what Fabio d’Alessi
                   would do differently when building a startup. Bring your
                   questions for the live Q&A and meet other curious builders
                   during guided networking.
                 </p>
                 <div class="event-meta">
-                  <time datetime="2026-12-10">December 10, 2026</time
+                  <time data-i18n="events.talks.date" datetime="2026-12-10"
+                    >December 10, 2026</time
                   ><span>Metodo Zero · Padova</span>
-                  <span>
+                  <span data-i18n="events.talks.time">
                     <time datetime="2026-12-10T18:00:00+01:00">18:00</time
                     >–<time datetime="2026-12-10T20:00:00+01:00">20:00</time> ·
                     Padova time
                   </span>
-                  <span
+                  <span data-i18n="events.talks.guest"
                     >Guest: Fabio d’Alessi · CIO and co-founder of M31
                     Incubator</span
                   >
-                  <span>Free entry · Registration required</span>
+                  <span data-i18n="events.talks.entry"
+                    >Free entry · Registration required</span
+                  >
                 </div>
                 <a
+                  data-i18n="events.talks.register"
                   class="event-updates"
                   href="https://luma.com/2jeo6pls"
                   target="_blank"
@@ -153,11 +186,13 @@
                 >
               </div>
               <a
+                data-i18n-attr="aria-label:events.talks.posterLabel"
                 class="event-poster"
                 href="/images/vivaio-talks-2026-12-10.jpg"
                 aria-haspopup="dialog"
                 aria-label="View the full Vivaio Talks poster"
                 ><img
+                  data-i18n-attr="alt:events.talks.posterAlt"
                   src="/images/vivaio-talks-2026-12-10.jpg"
                   width="1254"
                   height="1254"
@@ -167,7 +202,12 @@
             </article>
           </li>
         </ol>
-        <p class="events-empty" data-event-empty="upcoming" hidden>
+        <p
+          data-i18n="events.upcomingEmpty"
+          class="events-empty"
+          data-event-empty="upcoming"
+          hidden
+        >
           There are no upcoming events to share just yet.
           <a href="/#join">Stay in the loop</a> for the next announcement.
         </p>
@@ -180,7 +220,9 @@
         tabindex="0"
         data-event-panel="past"
       >
-        <h2 class="events-panel-heading">Past events</h2>
+        <h2 data-i18n="events.pastTitle" class="events-panel-heading">
+          Past events
+        </h2>
         <ol class="event-list" data-event-list="past">
           <li
             class="event-row"
@@ -189,7 +231,9 @@
             data-event-end="2026-10-28T23:59:59+01:00"
           >
             <div class="event-date">
-              <time datetime="2026-10-28">Oct 28</time><span>Wednesday</span>
+              <time data-i18n="events.society.shortDate" datetime="2026-10-28"
+                >Oct 28</time
+              ><span data-i18n="events.society.weekday">Wednesday</span>
             </div>
             <article
               class="event-card"
@@ -197,20 +241,26 @@
             >
               <div class="event-copy">
                 <h3 id="dead-startup-society-title">Dead Startup Society</h3>
-                <p class="event-description">
+                <p
+                  data-i18n="events.society.description"
+                  class="event-description"
+                >
                   Founders share their stories of failure. Unfiltered
                   conversations, hard questions, and unexpected encounters.
                 </p>
                 <div class="event-meta">
-                  <time datetime="2026-10-28">October 28, 2026</time
+                  <time data-i18n="events.society.date" datetime="2026-10-28"
+                    >October 28, 2026</time
                   ><span>Le Village by CA Triveneto</span
-                  ><span>18:30 · Padova time</span>
+                  ><span data-i18n="events.society.time"
+                    >18:30 · Padova time</span
+                  >
                 </div>
               </div>
               <div class="event-art event-art-society" aria-hidden="true">
                 <span>VIVAIO</span
                 ><strong>Dead<br />Startup<br />Society</strong
-                ><span>28 OCTOBER 2026</span>
+                ><span data-i18n="events.society.artDate">28 OCTOBER 2026</span>
               </div>
             </article>
           </li>
@@ -221,43 +271,65 @@
             data-event-end="2026-09-22T20:00:00+02:00"
           >
             <div class="event-date">
-              <time datetime="2026-09-22">Sep 22</time><span>Tuesday</span>
+              <time data-i18n="events.launch.shortDate" datetime="2026-09-22"
+                >Sep 22</time
+              ><span data-i18n="events.launch.weekday">Tuesday</span>
             </div>
             <article class="event-card" aria-labelledby="launch-night-title">
               <div class="event-copy">
                 <h3 id="launch-night-title">
                   Student Entrepreneurs Club — Launch Night
                 </h3>
-                <p class="event-description">
+                <p
+                  data-i18n="events.launch.description"
+                  class="event-description"
+                >
                   Our launch night introduced the club and brought students
                   together to meet and talk about entrepreneurship.
                 </p>
                 <div class="event-meta">
-                  <time datetime="2026-09-22">September 22, 2026</time
+                  <time data-i18n="events.launch.date" datetime="2026-09-22"
+                    >September 22, 2026</time
                   ><span>Le Village by CA Triveneto, Padova</span
-                  ><span>18:30–20:00 · Padova time</span>
+                  ><span data-i18n="events.launch.time"
+                    >18:30–20:00 · Padova time</span
+                  >
                 </div>
               </div>
               <div class="event-art event-art-launch" aria-hidden="true">
-                <span>WHERE IT ALL STARTED</span
+                <span data-i18n="events.launch.artKicker"
+                  >WHERE IT ALL STARTED</span
                 ><strong>Launch<br />Night</strong
-                ><span>22 SEPTEMBER 2026</span>
+                ><span data-i18n="events.launch.artDate"
+                  >22 SEPTEMBER 2026</span
+                >
               </div>
             </article>
           </li>
         </ol>
-        <p class="events-empty" data-event-empty="past" hidden>
+        <p
+          data-i18n="events.pastEmpty"
+          class="events-empty"
+          data-event-empty="past"
+          hidden
+        >
           Our story is just getting started. Past events will appear here.
         </p>
       </section>
       <div class="events-newsletter">
-        <p>Hear about what’s next.</p>
-        <a href="/#join">Stay in the loop</a
-        ><span>Event updates, separate from membership.</span>
+        <p data-i18n="events.newsletter.title">Hear about what’s next.</p>
+        <a data-i18n="events.newsletter.link" href="/#join">Stay in the loop</a
+        ><span data-i18n="events.newsletter.note"
+          >Event updates, separate from membership.</span
+        >
       </div>
     </main>
     <footer>
-      <a class="wordmark" href="/" aria-label="Vivaio home"
+      <a
+        data-i18n-attr="aria-label:nav.home"
+        class="wordmark"
+        href="/"
+        aria-label="Vivaio home"
         ><svg
           class="evolution-logo board-logo"
           viewBox="0 0 400 94"
@@ -281,9 +353,10 @@
           </g></svg></a
       ><span>A place to grow into what’s next.</span
       ><span>Made of people. Rooted in Padova.</span
-      ><a href="#">Back to the top ↑</a>
+      ><a data-i18n="footer.top" href="#">Back to the top ↑</a>
     </footer>
     <dialog
+      data-i18n-attr="aria-label:events.posterPreview"
       class="event-poster-preview"
       aria-label="Event poster preview"
       closedby="any"

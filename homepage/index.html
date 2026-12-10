@@ -11,6 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101810" />
     <meta
+      data-i18n-attr="content:home.meta.description"
       name="description"
       content="Vivaio is a startup community in Padova. Meet people, test ideas, and build together. Curiosity is enough to start."
     />
@@ -30,7 +31,11 @@
   <body class="vivaio-site home-page">
     <div class="site-masthead">
       <header class="header">
-        <a class="wordmark" href="#" aria-label="Vivaio home"
+        <a
+          data-i18n-attr="aria-label:nav.home"
+          class="wordmark"
+          href="#"
+          aria-label="Vivaio home"
           ><svg
             class="evolution-logo board-logo"
             viewBox="0 0 400 94"
@@ -53,21 +58,17 @@
               />
             </g></svg
         ></a>
-        <nav aria-label="Main navigation">
-          <a class="nav-event" href="/event/">Events</a
-          ><a class="nav-cta" href="/apply/">Apply</a>
+        <nav data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+          <a class="nav-lang" data-lang-switch></a
+          ><a data-i18n="nav.events" class="nav-event" href="/event/">Events</a
+          ><a data-i18n="nav.apply" class="nav-cta" href="/apply/">Apply</a>
         </nav>
       </header>
     </div>
     <main>
       <section class="home-hero" aria-labelledby="home-title">
         <div class="home-hero-stage home-shell">
-          <div
-            class="hero-logo"
-            role="img"
-            aria-label="Vivaio"
-            data-reveal="logo"
-          >
+          <div class="hero-logo" role="img" aria-label="Vivaio">
             <svg
               class="evolution-logo board-logo"
               viewBox="0 0 400 94"
@@ -81,9 +82,11 @@
                 stroke-linecap="round"
                 stroke-linejoin="round"
               >
-                <path
-                  d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"
-                />
+                <path d="M5 9L43 85L81 9" />
+                <path d="M100 9V85" />
+                <path d="M119 9L157 85L195 9" />
+                <path d="M183 85L222 9L261 85" />
+                <path d="M280 9V85" />
                 <path
                   d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z"
                   stroke="var(--signal)"
@@ -94,58 +97,297 @@
           <h1 id="home-title" data-reveal="letters" data-reveal-offset="450">
             A place to grow into <mark>what’s next.</mark>
           </h1>
-          <a class="hero-more" href="#idea"
+          <a data-i18n="home.hero.more" class="hero-more" href="#project"
             >A little more about us <span aria-hidden="true">↓</span></a
           >
         </div>
         <div class="hero-foot home-shell">
-          <p>
+          <p data-i18n="home.hero.definition">
             <strong>Vivaio</strong> <span class="hero-ipa">/viˈva.jo/</span>
             <i>noun, Italian</i> A nursery. A place where things begin to grow.
           </p>
         </div>
       </section>
-      <section class="home-journey" id="idea" aria-labelledby="journey-title">
+      <section
+        class="home-band is-light"
+        id="project"
+        aria-labelledby="project-title"
+      >
+        <div class="home-shell band-split">
+          <div>
+            <p data-i18n="home.project.kicker" class="home-kicker">
+              The project
+            </p>
+            <h2
+              data-i18n="home.project.title"
+              id="project-title"
+              data-reveal="letters"
+            >
+              A community built from the ground up.
+            </h2>
+          </div>
+          <div class="band-body">
+            <p
+              data-i18n="home.project.lead"
+              class="band-lead"
+              data-reveal="words"
+            >
+              Vivaio is a community of students, young talent and aspiring
+              entrepreneurs, born in Padova to bring new generations closer to
+              entrepreneurship, innovation and company building.
+            </p>
+            <p data-i18n="home.project.body1">
+              The project starts with young people: their needs, their ambitions
+              and their wish to make an impact on the world around them. They
+              are not recipients of opportunities, but the ones creating them.
+            </p>
+            <p data-i18n="home.project.body2">
+              We are not an association that runs events, but an environment
+              where people meet, experiment and build together. Entrepreneurship
+              is not only about starting a company: it is a way to shape reality
+              and create value.
+            </p>
+            <ul class="value-cards">
+              <li class="value-card">
+                <h3>Youth-driven</h3>
+                <p data-i18n="home.project.youth">
+                  Young people steer how the community evolves.
+                </p>
+              </li>
+              <li class="value-card">
+                <h3>Needs-driven</h3>
+                <p data-i18n="home.project.needs">
+                  Initiatives grow out of the members’ real needs.
+                </p>
+              </li>
+              <li class="value-card">
+                <h3>Community-led</h3>
+                <p data-i18n="home.project.community">
+                  Members take an active part in building Vivaio.
+                </p>
+              </li>
+              <li class="value-card">
+                <h3>Impact-oriented</h3>
+                <p data-i18n="home.project.impact">
+                  Entrepreneurship is a means to create value and impact.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="home-band" id="purpose" aria-labelledby="purpose-title">
+        <div class="home-shell band-split">
+          <div>
+            <p data-i18n="home.purpose.kicker" class="home-kicker">
+              Purpose, vision and mission
+            </p>
+            <h2
+              data-i18n="home.purpose.title"
+              id="purpose-title"
+              data-reveal="letters"
+            >
+              Why we exist.
+            </h2>
+          </div>
+          <div class="pvm-list">
+            <article class="pvm-item">
+              <p class="pvm-label">Purpose</p>
+              <div>
+                <h3>Unlock entrepreneurial potential.</h3>
+                <p data-i18n="home.purpose.purpose">
+                  Unlock the entrepreneurial potential of new generations,
+                  building the will and the ability to create something of their
+                  own.
+                </p>
+              </div>
+            </article>
+            <article class="pvm-item">
+              <p class="pvm-label">Vision</p>
+              <div>
+                <h3>A generation of builders.</h3>
+                <p data-i18n="home.purpose.vision">
+                  A generation of resourceful people, able to turn problems,
+                  ideas and opportunities into concrete projects.
+                </p>
+              </div>
+            </article>
+            <article class="pvm-item">
+              <p class="pvm-label">Mission</p>
+              <div>
+                <h3>Turn curiosity into action.</h3>
+                <p data-i18n="home.purpose.mission">
+                  An environment where students and young people can meet,
+                  learn, experiment and develop entrepreneurial initiatives.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
+        class="home-journey"
+        id="journey"
+        aria-labelledby="journey-title"
+      >
         <div class="home-shell">
           <div class="journey-intro">
-            <h2 id="journey-title" data-reveal="letters">From −1 to 1.</h2>
-            <p data-reveal="words">
-              Growth can start with a conversation, a question, or a first
-              prototype. Choose the stage that feels like yours.
+            <p data-i18n="home.journey.kicker" class="home-kicker">
+              The journey
+            </p>
+            <h2
+              data-i18n="home.journey.title"
+              id="journey-title"
+              data-reveal="letters"
+            >
+              From −1 to 1.
+            </h2>
+            <p
+              data-i18n="home.journey.lead"
+              class="journey-lead"
+              data-reveal="words"
+            >
+              You don’t need an idea to join: curiosity, ambition and the will
+              to put yourself out there are enough. Vivaio aims to be a
+              pre-incubator for people, even before companies.
+            </p>
+            <p
+              data-i18n="home.journey.body"
+              data-reveal="words"
+              data-reveal-offset="300"
+            >
+              As in a nursery, everything has its season. Choose the stage that
+              feels most like yours.
             </p>
           </div>
-          <div class="home-stages">
-            <details name="journey" open>
-              <summary>
+          <ol class="journey-stages">
+            <li class="journey-stage">
+              <div class="stage-top">
                 <span class="stage-index" data-reveal="letters">−1</span
-                ><strong data-reveal="letters">Get inspired</strong>
-              </summary>
-              <p data-reveal="words">
-                Meet founders who remember their first steps. Bring the question
-                you’ve been turning over in your head.
+                ><svg
+                  class="stage-icon"
+                  viewBox="0 0 120 112"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 104H108" />
+                  <ellipse
+                    cx="60"
+                    cy="88"
+                    rx="16"
+                    ry="11"
+                    transform="rotate(-24 60 88)"
+                  />
+                  <path d="M53 91Q60 84 68 84" />
+                </svg>
+              </div>
+              <h3 data-reveal="letters">Get inspired</h3>
+              <p data-i18n="home.journey.seed" class="stage-meta">The seed</p>
+              <p
+                data-i18n="home.journey.seedText"
+                data-reveal="words"
+                data-reveal-offset="300"
+              >
+                It all starts with a question. You listen to people who have
+                built something, including those who failed, and meet others who
+                share your curiosity. You don’t need an idea yet: the seed is
+                working underground.
               </p>
-            </details>
-            <details name="journey">
-              <summary>
+            </li>
+            <li class="journey-stage">
+              <div class="stage-top">
                 <span class="stage-index" data-reveal="letters">0</span
-                ><strong data-reveal="letters">Explore an idea</strong>
-              </summary>
-              <p data-reveal="words">
-                Find someone who sees the same problem. Talk to the people
-                living with it and test one assumption together.
+                ><svg
+                  class="stage-icon"
+                  viewBox="0 0 120 112"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 104H108" />
+                  <path d="M60 104V70" />
+                  <path
+                    d="M0 76V56Q0 0 56 0H86V20Q86 76 30 76Z"
+                    transform="translate(60 46.08) scale(0.42 0.42)"
+                    vector-effect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M0 76V56Q0 0 56 0H86V20Q86 76 30 76Z"
+                    transform="translate(60 72.24) scale(-0.26 0.26)"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+              <h3 data-reveal="letters">Explore an idea</h3>
+              <p data-i18n="home.journey.sprout" class="stage-meta">
+                The sprout
               </p>
-            </details>
-            <details name="journey">
-              <summary>
+              <p
+                data-i18n="home.journey.sproutText"
+                data-reveal="words"
+                data-reveal-offset="300"
+              >
+                You find people who see the same problem and explore it
+                together. You talk to those who live with it every day and test
+                one assumption at a time, to learn early what deserves to grow.
+              </p>
+            </li>
+            <li class="journey-stage">
+              <div class="stage-top">
                 <span class="stage-index" data-reveal="letters">1</span
-                ><strong data-reveal="letters">Make it real</strong>
-              </summary>
-              <p data-reveal="words">
-                Build a first version. Put it in someone’s hands, listen to what
-                surprises them, and try again.
+                ><svg
+                  class="stage-icon"
+                  viewBox="0 0 120 112"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M12 104H108" />
+                  <path d="M60 104V16" />
+                  <path
+                    d="M0 76V56Q0 0 56 0H86V20Q86 76 30 76Z"
+                    transform="translate(60 9.04) scale(0.46 0.46)"
+                    vector-effect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M0 76V56Q0 0 56 0H86V20Q86 76 30 76Z"
+                    transform="translate(60 35.04) scale(-0.46 0.46)"
+                    vector-effect="non-scaling-stroke"
+                  />
+                  <path
+                    d="M0 76V56Q0 0 56 0H86V20Q86 76 30 76Z"
+                    transform="translate(60 72.24) scale(0.26 0.26)"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+              </div>
+              <h3 data-reveal="letters">Make it real</h3>
+              <p data-i18n="home.journey.plant" class="stage-meta">The plant</p>
+              <p
+                data-i18n="home.journey.plantText"
+                data-reveal="words"
+                data-reveal-offset="300"
+              >
+                For those who want to get serious. In a cohort-based programme
+                you build a first version, put it in people’s hands and improve
+                it, until the project has roots strong enough to leave the
+                nursery.
               </p>
-            </details>
-          </div>
+            </li>
+          </ol>
         </div>
       </section>
       <section
@@ -155,13 +397,22 @@
       >
         <div class="community-layout home-shell">
           <aside class="community-index">
-            <p class="community-eyebrow" data-reveal="words">
+            <p
+              data-i18n="home.community.kicker"
+              class="community-eyebrow"
+              data-reveal="words"
+            >
               What happens at Vivaio
             </p>
-            <h2 id="community-title" data-reveal="letters">
+            <h2
+              data-i18n="home.community.title"
+              id="community-title"
+              data-reveal="letters"
+            >
               Good things<br />grow together.
             </h2>
             <p
+              data-i18n="home.community.lead"
               class="community-lead"
               data-reveal="words"
               data-reveal-offset="400"
@@ -169,36 +420,30 @@
               Vivaio is a community in Padova for people who want to build.
               Three things happen when you join.
             </p>
-            <nav class="community-nav" aria-label="What happens at Vivaio">
-              <a href="#talent-density" data-topic-link
+            <nav
+              data-i18n-attr="aria-label:home.community.kicker"
+              class="community-nav"
+              aria-label="What happens at Vivaio"
+            >
+              <a
+                data-i18n="home.community.navTalent"
+                href="#talent-density"
+                data-topic-link
                 ><span aria-hidden="true">01</span>Talent density</a
               >
-              <a href="#social-scaffolding" data-topic-link
+              <a
+                data-i18n="home.community.navSocial"
+                href="#social-scaffolding"
+                data-topic-link
                 ><span aria-hidden="true">02</span>Social scaffolding</a
               >
-              <a href="#live-programming" data-topic-link
+              <a
+                data-i18n="home.community.navLive"
+                href="#live-programming"
+                data-topic-link
                 ><span aria-hidden="true">03</span>Live programming</a
               >
             </nav>
-            <a class="community-apply" href="/apply/"
-              >Apply to Vivaio
-              <svg
-                class="arrow-icon"
-                viewBox="0 0 16 16"
-                width="16"
-                height="16"
-                aria-hidden="true"
-                focusable="false"
-              >
-                <path
-                  d="M4 12L12 4M5.5 4H12V10.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                /></svg
-            ></a>
           </aside>
           <div class="community-stories">
             <article
@@ -209,6 +454,7 @@
             >
               <figure>
                 <img
+                  data-i18n-attr="alt:home.community.talentAlt"
                   src="/images/people.jpg"
                   alt="Four people exchanging ideas around a laptop."
                   width="1200"
@@ -219,10 +465,18 @@
               </figure>
               <div class="community-story-copy">
                 <span class="story-index" aria-hidden="true">01</span>
-                <h3 id="talent-heading" data-reveal="letters">
+                <h3
+                  data-i18n="home.community.talentTitle"
+                  id="talent-heading"
+                  data-reveal="letters"
+                >
                   Talent density
                 </h3>
-                <p data-reveal="words" data-reveal-offset="300">
+                <p
+                  data-i18n="home.community.talentText"
+                  data-reveal="words"
+                  data-reveal-offset="300"
+                >
                   Vivaio starts with the people. We bring together ambitious,
                   curious minds who take initiative, enjoy building, and want to
                   help others move forward. Talent matters, but so does what you
@@ -239,6 +493,7 @@
             >
               <figure>
                 <img
+                  data-i18n-attr="alt:home.community.socialAlt"
                   src="/images/community.jpg"
                   alt="Two peers discussing an idea in a shared workspace."
                   width="1200"
@@ -249,10 +504,18 @@
               </figure>
               <div class="community-story-copy">
                 <span class="story-index" aria-hidden="true">02</span>
-                <h3 id="social-heading" data-reveal="letters">
+                <h3
+                  data-i18n="home.community.socialTitle"
+                  id="social-heading"
+                  data-reveal="letters"
+                >
                   Social scaffolding
                 </h3>
-                <p data-reveal="words" data-reveal-offset="300">
+                <p
+                  data-i18n="home.community.socialText"
+                  data-reveal="words"
+                  data-reveal-offset="300"
+                >
                   Exploring an idea can feel lonely, especially before you have
                   a team, a clear direction, or any sign that you’re on the
                   right track. Vivaio brings people together to share that
@@ -271,6 +534,7 @@
             >
               <figure>
                 <img
+                  data-i18n-attr="alt:home.community.liveAlt"
                   src="/images/conversation.jpg"
                   alt="Two speakers sharing their experience during an informal presentation."
                   width="1200"
@@ -281,77 +545,149 @@
               </figure>
               <div class="community-story-copy">
                 <span class="story-index" aria-hidden="true">03</span>
-                <h3 id="programming-heading" data-reveal="letters">
+                <h3
+                  data-i18n="home.community.liveTitle"
+                  id="programming-heading"
+                  data-reveal="letters"
+                >
                   Live programming
                 </h3>
-                <p data-reveal="words" data-reveal-offset="300">
+                <p
+                  data-i18n="home.community.liveText"
+                  data-reveal="words"
+                  data-reveal-offset="300"
+                >
                   We host events and workshops with founders and entrepreneurs
                   to learn from the people who have taken the first steps.
                   Through honest conversations, practical insights, and open
                   questions, we explore what it takes to turn an idea into
                   something real.
                 </p>
-                <a class="home-text-link" href="/event/">Explore events</a>
+                <a
+                  data-i18n="home.community.events"
+                  class="home-text-link"
+                  href="/event/"
+                  >Explore events</a
+                >
               </div>
             </article>
           </div>
         </div>
       </section>
       <section
-        class="newsletter section"
+        class="home-band home-contact"
         id="join"
-        aria-labelledby="newsletter-heading"
+        aria-labelledby="contact-title"
       >
-        <div class="newsletter-inner">
-          <div class="newsletter-copy">
-            <h2 id="newsletter-heading" data-reveal="letters">
-              Stay in the loop
-            </h2>
-            <!-- newsletter-copy:start -->
-            <p data-reveal="words" data-reveal-offset="300">
-              Get updates on Vivaio events and workshops, straight to your
-              inbox.
-            </p>
-            <!-- newsletter-copy:end -->
-          </div>
-          <!-- newsletter-form:start -->
-          <form
-            id="newsletter-form"
-            class="newsletter-form"
-            onsubmit="return false;"
+        <div class="home-shell">
+          <p data-i18n="home.contact.kicker" class="home-kicker">Contact</p>
+          <h2
+            data-i18n="home.contact.title"
+            id="contact-title"
+            data-reveal="letters"
           >
-            <label for="newsletter-email">Email address</label>
-            <div class="newsletter-fields">
-              <input
-                id="newsletter-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                inputmode="email"
-                placeholder="you@example.com"
-                required
-                aria-describedby="newsletter-membership"
-              />
-              <button type="submit">Subscribe</button>
+            Stay in the loop.
+          </h2>
+          <div class="contact-grid">
+            <div class="contact-block">
+              <h3 data-i18n="home.contact.email">By email</h3>
+              <!-- newsletter-copy:start -->
+              <p
+                data-i18n="home.contact.emailText"
+                data-reveal="words"
+                data-reveal-offset="300"
+              >
+                Get updates on Vivaio events and workshops, straight to your
+                inbox.
+              </p>
+              <!-- newsletter-copy:end -->
+              <!-- newsletter-form:start -->
+              <form
+                id="newsletter-form"
+                class="newsletter-form"
+                onsubmit="return false;"
+              >
+                <label
+                  data-i18n="home.contact.emailLabel"
+                  for="newsletter-email"
+                  >Email address</label
+                >
+                <div class="newsletter-fields">
+                  <input
+                    data-i18n-attr="placeholder:common.emailPlaceholder"
+                    id="newsletter-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    inputmode="email"
+                    placeholder="you@example.com"
+                    required
+                    aria-describedby="newsletter-membership"
+                  />
+                  <button data-i18n="home.contact.subscribe" type="submit">
+                    Subscribe
+                  </button>
+                </div>
+                <p
+                  data-i18n="home.contact.note"
+                  id="newsletter-membership"
+                  class="newsletter-note"
+                >
+                  Just event updates. To become a member,
+                  <a href="/apply/">apply to Vivaio</a>.
+                </p>
+                <p
+                  id="newsletter-status"
+                  class="newsletter-status"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                ></p>
+              </form>
+              <!-- newsletter-form:end -->
             </div>
-            <p id="newsletter-membership" class="newsletter-note">
-              Just event updates. To become a member,
-              <a href="/apply/">apply to Vivaio</a>.
-            </p>
-            <p
-              id="newsletter-status"
-              class="newsletter-status"
-              role="status"
-              aria-live="polite"
-              hidden
-            ></p>
-          </form>
-          <!-- newsletter-form:end -->
+            <div class="contact-block" id="contact">
+              <h3 data-i18n="home.contact.instagram">On Instagram</h3>
+              <p data-i18n="home.contact.instagramText">
+                News, behind the scenes and community moments. Message us there
+                with ideas and questions too.
+              </p>
+              <a
+                class="contact-link"
+                href="https://www.instagram.com/vivaio.pd/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span><small>Instagram</small><strong>@vivaio.pd</strong></span>
+                <svg
+                  class="arrow-icon"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M4 12L12 4M5.5 4H12V10.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
     <footer>
-      <a class="wordmark" href="#" aria-label="Vivaio home"
+      <a
+        data-i18n-attr="aria-label:nav.home"
+        class="wordmark"
+        href="#"
+        aria-label="Vivaio home"
         ><svg
           class="evolution-logo board-logo"
           viewBox="0 0 400 94"
@@ -375,7 +711,7 @@
           </g></svg></a
       ><span>A place to grow into what’s next.</span
       ><span>Made of people. Rooted in Padova.</span
-      ><a href="#">Back to the top ↑</a>
+      ><a data-i18n="footer.top" href="#">Back to the top ↑</a>
     </footer>
     <aside class="style-lab" aria-label="Homepage style explorer" hidden>
       <button
@@ -689,7 +1025,7 @@
         <div class="palette-strip"><i></i><i></i><i></i><i></i></div>
       </div>
     </aside>
-    <script src="script.js?v=newsletter-v1"></script>
+    <script src="/script.js?v=hero-draw-v1"></script>
     <script src="/reveal.js"></script>
     <script src="/community.js"></script>
     <!-- newsletter-script:start -->

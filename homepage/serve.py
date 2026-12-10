@@ -4,13 +4,24 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from collections import deque
+from io import BytesIO
 import json
+import subprocess
 from threading import Lock
 from time import monotonic
 from urllib.parse import urlsplit
 
 from newsletter_api import NewsletterBackend, NewsletterUnavailable, normalize_email
 from application_api import ApplicationBackend, ApplicationInvalid
+
+RENDERER = Path(__file__).resolve().parent.parent / 'scripts' / 'site-i18n.mjs'
+# Rendered pages: Italian at the route itself, English under /en/.
+PAGES = {
+    '/': 'index.html',
+    '/event/': 'event/index.html',
+    '/apply/': 'apply/index.html',
+    '/apply/confirm/': 'apply/confirm/index.html',
+}
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
@@ -88,6 +99,27 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         for header in ("If-Modified-Since", "If-None-Match"):
             if header in self.headers:
                 del self.headers[header]
+        parts = urlsplit(self.path)
+        path, lang = parts.path, 'it'
+        if path == '/en' or path.startswith('/en/'):
+            path, lang = path[3:] or '/', 'en'
+        page = PAGES.get(path) or PAGES.get(path.removesuffix('index.html'))
+        if page is None and path + '/' in PAGES:
+            # Match the static server: page directories end with a slash.
+            self.send_response(301)
+            self.send_header('Location', ('/en' if lang == 'en' else '') + path + '/')
+            self.end_headers()
+            return None
+        if page is not None:
+            # Pages are rendered on every request so edits show up on refresh.
+            html = subprocess.run(['node', str(RENDERER), lang, page], check=True, capture_output=True).stdout
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(html)))
+            self.end_headers()
+            return BytesIO(html)
+        if lang == 'en':
+            self.path = path + (f'?{parts.query}' if parts.query else '')
         return super().send_head()
 
     def end_headers(self):

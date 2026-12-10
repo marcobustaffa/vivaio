@@ -15,7 +15,7 @@ const boards = {
   leaf: {
     name: 'Natura urbana',
     description: 'An open leaf. Organic curves. Room to grow.',
-    logo: '<svg class="evolution-logo board-logo" viewBox="0 0 400 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9L43 85L81 9M100 9V85M119 9L157 85L195 9M183 85L222 9L261 85M280 9V85"/><path d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z" stroke="var(--signal)"/></g></svg>',
+    logo: '<svg class="evolution-logo board-logo" viewBox="0 0 400 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9L43 85L81 9"/><path d="M100 9V85"/><path d="M119 9L157 85L195 9"/><path d="M183 85L222 9L261 85"/><path d="M280 9V85"/><path d="M307 85V65Q307 9 363 9H393V29Q393 85 337 85Z" stroke="var(--signal)"/></g></svg>',
   },
   sprout: {
     name: 'Germoglio',
