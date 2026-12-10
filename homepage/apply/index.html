@@ -11,10 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101810" />
     <meta
+      data-i18n-attr="content:apply.meta.description"
       name="description"
       content="Apply to join the Vivaio organising team. Tell us about yourself, your work, and how you would like to help build the community."
     />
-    <title>Apply to Vivaio</title>
+    <title data-i18n="apply.meta.title">Apply to Vivaio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +33,11 @@
   <body class="vivaio-site inside-page apply-edition">
     <div class="site-masthead">
       <header class="header">
-        <a class="wordmark" href="/" aria-label="Vivaio home"
+        <a
+          data-i18n-attr="aria-label:nav.home"
+          class="wordmark"
+          href="/"
+          aria-label="Vivaio home"
           ><svg
             class="evolution-logo board-logo"
             viewBox="0 0 400 94"
@@ -55,31 +60,51 @@
               />
             </g></svg
         ></a>
-        <nav aria-label="Main navigation">
-          <a class="nav-event" href="/event/">Events</a
-          ><a class="nav-cta" href="/apply/" aria-current="page">Apply</a>
+        <nav data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+          <a class="nav-lang" data-lang-switch></a
+          ><a data-i18n="nav.events" class="nav-event" href="/event/">Events</a
+          ><a
+            data-i18n="nav.apply"
+            class="nav-cta"
+            href="/apply/"
+            aria-current="page"
+            >Apply</a
+          >
         </nav>
       </header>
     </div>
     <main class="application-page">
       <div class="application-intro">
         <div class="apply-title">
-          <p class="application-kicker" data-reveal="words">
+          <p
+            data-i18n="apply.kicker"
+            class="application-kicker"
+            data-reveal="words"
+          >
             Organising team application
           </p>
-          <h1 data-reveal="letters" data-reveal-offset="150">
+          <h1
+            data-i18n="apply.title"
+            data-reveal="letters"
+            data-reveal-offset="150"
+          >
             What would you <span class="title-line">like to grow?</span>
           </h1>
         </div>
         <div class="apply-introduction">
           <!-- application-copy:start -->
-          <p data-reveal="words" data-reveal-offset="500">
+          <p
+            data-i18n="apply.lead"
+            data-reveal="words"
+            data-reveal-offset="500"
+          >
             This application is for joining the team that organises Vivaio: the
             people who plan the events, run the community and shape what it
             becomes. Tell us what you’ve tried, what you’re curious about, and
             how you’d like to contribute.
           </p>
           <p
+            data-i18n="apply.preview"
             class="application-preview"
             data-reveal="words"
             data-reveal-offset="800"
@@ -93,19 +118,39 @@
       </div>
       <!-- application-form:start -->
       <div class="application-layout">
-        <aside class="application-sidebar" aria-label="Application overview">
-          <nav class="application-sections" aria-label="Application sections">
-            <a href="#about-you">About you</a>
-            <a href="#your-work">Your work</a>
-            <a href="#exploration">Exploration</a>
-            <a href="#staying-connected">Staying connected</a>
+        <aside
+          data-i18n-attr="aria-label:apply.overview"
+          class="application-sidebar"
+          aria-label="Application overview"
+        >
+          <nav
+            data-i18n-attr="aria-label:apply.sections"
+            class="application-sections"
+            aria-label="Application sections"
+          >
+            <a data-i18n="apply.nav.about" href="#about-you">About you</a>
+            <a data-i18n="apply.nav.work" href="#your-work">Your work</a>
+            <a data-i18n="apply.nav.exploration" href="#exploration"
+              >Exploration</a
+            >
+            <a data-i18n="apply.nav.connected" href="#staying-connected"
+              >Staying connected</a
+            >
           </nav>
           <div class="application-progress">
-            <label for="application-progress">Required answers</label
-            ><progress id="application-progress" max="10" value="0">
+            <label data-i18n="apply.progressLabel" for="application-progress"
+              >Required answers</label
+            ><progress
+              data-i18n="apply.progressValue"
+              id="application-progress"
+              max="10"
+              value="0"
+            >
               0 of 10
             </progress>
-            <p id="progress-text">0 of 10 complete</p>
+            <p data-i18n="apply.progressText" id="progress-text">
+              0 of 10 complete
+            </p>
           </div>
         </aside>
         <form
@@ -113,7 +158,7 @@
           class="application-form"
           onsubmit="return false;"
         >
-          <p class="application-required">
+          <p data-i18n="apply.required" class="application-required">
             Fields marked <span aria-hidden="true">*</span> are required.
           </p>
           <section
@@ -121,10 +166,10 @@
             class="application-section"
             aria-labelledby="about-heading"
           >
-            <h2 id="about-heading">About you</h2>
+            <h2 data-i18n="apply.about.title" id="about-heading">About you</h2>
             <div class="application-field-pair">
               <div class="application-question" data-required>
-                <label for="full-name"
+                <label data-i18n="apply.about.name" for="full-name"
                   >Full name <span aria-hidden="true">*</span></label
                 ><input
                   id="full-name"
@@ -134,9 +179,10 @@
                 />
               </div>
               <div class="application-question" data-required>
-                <label for="email"
+                <label data-i18n="apply.about.email" for="email"
                   >Email <span aria-hidden="true">*</span></label
                 ><input
+                  data-i18n-attr="placeholder:common.emailPlaceholder"
                   id="email"
                   name="email"
                   type="email"
@@ -148,7 +194,7 @@
             </div>
             <div class="application-field-pair">
               <div class="application-question" data-required>
-                <label for="phone"
+                <label data-i18n="apply.about.phone" for="phone"
                   >Phone number <span aria-hidden="true">*</span></label
                 ><input
                   id="phone"
@@ -160,9 +206,10 @@
                 />
               </div>
               <div class="application-question" data-required>
-                <label for="linkedin"
+                <label data-i18n="apply.about.linkedin" for="linkedin"
                   >LinkedIn profile <span aria-hidden="true">*</span></label
                 ><input
+                  data-i18n-attr="placeholder:apply.about.linkedinPlaceholder"
                   id="linkedin"
                   name="linkedin"
                   type="url"
@@ -173,16 +220,25 @@
               </div>
             </div>
             <div class="application-question" data-required>
-              <label for="location"
+              <label data-i18n="apply.about.location" for="location"
                 >Where do you plan to be based?
                 <span aria-hidden="true">*</span></label
               ><select id="location" name="location" required>
-                <option value="" disabled selected>Select your location</option>
+                <option
+                  data-i18n="apply.about.locationSelect"
+                  value=""
+                  disabled
+                  selected
+                >
+                  Select your location
+                </option>
                 <option value="padova">Padova</option>
-                <option value="other">Somewhere else</option>
+                <option data-i18n="apply.about.locationOther" value="other">
+                  Somewhere else
+                </option>
               </select>
               <div id="location-detail" class="application-followup" hidden>
-                <label for="location-other"
+                <label data-i18n="apply.about.city" for="location-other"
                   >City and country <span aria-hidden="true">*</span></label
                 ><input
                   id="location-other"
@@ -196,26 +252,33 @@
               class="application-question application-referrals"
               data-required
             >
-              <legend>
+              <legend data-i18n="apply.about.referral">
                 How did you find this application?
                 <span aria-hidden="true">*</span>
               </legend>
-              <p class="field-help" id="referral-help">
+              <p
+                data-i18n="apply.about.referralHelp"
+                class="field-help"
+                id="referral-help"
+              >
                 Select all that apply.
               </p>
               <div class="application-options" aria-describedby="referral-help">
                 <label
                   ><input type="checkbox" name="referral" value="member" /><span
+                    data-i18n="apply.about.refMember"
                     >A Vivaio member</span
                   ></label
                 >
                 <label
                   ><input type="checkbox" name="referral" value="team" /><span
+                    data-i18n="apply.about.refTeam"
                     >The Vivaio team</span
                   ></label
                 >
                 <label
                   ><input type="checkbox" name="referral" value="friend" /><span
+                    data-i18n="apply.about.refFriend"
                     >A friend outside the community</span
                   ></label
                 >
@@ -226,11 +289,13 @@
                 >
                 <label
                   ><input type="checkbox" name="referral" value="blog" /><span
+                    data-i18n="apply.about.refBlog"
                     >Vivaio’s blog</span
                   ></label
                 >
                 <label
                   ><input type="checkbox" name="referral" value="event" /><span
+                    data-i18n="apply.about.refEvent"
                     >A Vivaio event</span
                   ></label
                 >
@@ -240,21 +305,27 @@
                     type="checkbox"
                     name="referral"
                     value="other"
-                  /><span>Another source</span></label
+                  /><span data-i18n="apply.about.refOther"
+                    >Another source</span
+                  ></label
                 >
               </div>
               <div id="referral-detail" class="application-followup" hidden>
-                <label for="referral-other"
+                <label data-i18n="apply.about.refWhich" for="referral-other"
                   >Which source? <span aria-hidden="true">*</span></label
                 ><input id="referral-other" name="referral_other" disabled />
               </div>
             </fieldset>
             <div class="application-question">
-              <label for="referral-context"
+              <label data-i18n="apply.about.context" for="referral-context"
                 >Tell us a little more
                 <span class="field-optional">Optional</span></label
               >
-              <p id="referral-context-help" class="field-help">
+              <p
+                data-i18n="apply.about.contextHelp"
+                id="referral-context-help"
+                class="field-help"
+              >
                 Name the person, post, event, or resource that brought you here.
               </p>
               <input
@@ -269,13 +340,17 @@
             class="application-section"
             aria-labelledby="work-heading"
           >
-            <h2 id="work-heading">Your work</h2>
+            <h2 data-i18n="apply.work.title" id="work-heading">Your work</h2>
             <div class="application-question" data-required>
-              <label for="achievement"
+              <label data-i18n="apply.work.achievement" for="achievement"
                 >Which achievement, project, or product are you proudest of?
                 <span aria-hidden="true">*</span></label
               >
-              <p id="achievement-help" class="field-help">
+              <p
+                data-i18n="apply.work.achievementHelp"
+                id="achievement-help"
+                class="field-help"
+              >
                 Add a link and a brief explanation.
               </p>
               <textarea
@@ -287,6 +362,7 @@
                 aria-describedby="achievement-help achievement-count"
               ></textarea>
               <p
+                data-i18n="apply.work.count"
                 id="achievement-count"
                 class="character-count"
                 data-count-for="achievement"
@@ -295,11 +371,15 @@
               </p>
             </div>
             <div class="application-question" data-required>
-              <label for="work-examples"
+              <label data-i18n="apply.work.examples" for="work-examples"
                 >Show us 2–3 examples of your best work
                 <span aria-hidden="true">*</span></label
               >
-              <p id="work-examples-help" class="field-help">
+              <p
+                data-i18n="apply.work.examplesHelp"
+                id="work-examples-help"
+                class="field-help"
+              >
                 Link to projects or experiments and explain what they reveal
                 about you.
               </p>
@@ -312,6 +392,7 @@
                 aria-describedby="work-examples-help work-examples-count"
               ></textarea>
               <p
+                data-i18n="apply.work.count"
                 id="work-examples-count"
                 class="character-count"
                 data-count-for="work-examples"
@@ -325,13 +406,19 @@
             class="application-section"
             aria-labelledby="exploration-heading"
           >
-            <h2 id="exploration-heading">Room to explore</h2>
+            <h2 data-i18n="apply.explore.title" id="exploration-heading">
+              Room to explore
+            </h2>
             <div class="application-question" data-required>
-              <label for="proposal"
+              <label data-i18n="apply.explore.proposal" for="proposal"
                 >What would you like to explore at Vivaio?
                 <span aria-hidden="true">*</span></label
               >
-              <p id="proposal-help" class="field-help">
+              <p
+                data-i18n="apply.explore.proposalHelp"
+                id="proposal-help"
+                class="field-help"
+              >
                 Describe your ideas or research interests, why they matter, and
                 your expected timeline.
               </p>
@@ -344,17 +431,21 @@
               ></textarea>
             </div>
             <div class="application-question" data-required>
-              <label for="availability"
+              <label data-i18n="apply.explore.availability" for="availability"
                 >Could you participate full-time within the next three months?
                 <span aria-hidden="true">*</span></label
               ><input id="availability" name="availability" required />
             </div>
             <div class="application-question">
-              <label for="collaborators"
+              <label data-i18n="apply.explore.collaborators" for="collaborators"
                 >Who are you currently collaborating with?
                 <span class="field-optional">Optional</span></label
               >
-              <p id="collaborators-help" class="field-help">
+              <p
+                data-i18n="apply.explore.collaboratorsHelp"
+                id="collaborators-help"
+                class="field-help"
+              >
                 Include their email, LinkedIn, and whether they’re also
                 applying. Leave blank if you’re exploring independently.
               </p>
@@ -371,36 +462,48 @@
             class="application-section"
             aria-labelledby="closing-heading"
           >
-            <h2 id="closing-heading">Staying connected</h2>
+            <h2 data-i18n="apply.connected.title" id="closing-heading">
+              Staying connected
+            </h2>
             <div class="application-question">
               <label class="application-opt-in"
                 ><input type="checkbox" name="updates" id="updates" /><span
+                  data-i18n="apply.connected.updates"
                   >Keep me informed about Vivaio events, news, and
                   opportunities, regardless of the application outcome.</span
                 ></label
               >
             </div>
             <div class="application-question">
-              <label for="additional"
+              <label data-i18n="apply.connected.additional" for="additional"
                 >Is there anything else you’d like to share?
                 <span class="field-optional">Optional</span></label
               ><textarea id="additional" name="additional" rows="4"></textarea>
             </div>
           </section>
           <div class="application-actions">
-            <button type="button" id="check-application">
+            <button
+              data-i18n="apply.submit"
+              type="button"
+              id="check-application"
+            >
               Submit application</button
             ><button
+              data-i18n="apply.resend"
               type="button"
               id="resend-confirmation"
               class="application-clear"
               hidden
             >
               Resend confirmation email</button
-            ><button type="reset" class="application-clear">
+            ><button
+              data-i18n="apply.clear"
+              type="reset"
+              class="application-clear"
+            >
               Clear answers
             </button>
-            <p class="application-disclaimer">
+            <p data-i18n="apply.disclaimer" class="application-disclaimer">
               You’ll receive a link to confirm your email. Confirmation is
               required before staff can review or approve your application.
             </p>
@@ -413,14 +516,20 @@
             ></p>
           </div>
           <noscript
-            ><p>Enable JavaScript to submit your application.</p></noscript
+            ><p data-i18n="apply.noscript">
+              Enable JavaScript to submit your application.
+            </p></noscript
           >
         </form>
       </div>
       <!-- application-form:end -->
     </main>
     <footer>
-      <a class="wordmark" href="/" aria-label="Vivaio home"
+      <a
+        data-i18n-attr="aria-label:nav.home"
+        class="wordmark"
+        href="/"
+        aria-label="Vivaio home"
         ><svg
           class="evolution-logo board-logo"
           viewBox="0 0 400 94"
@@ -444,7 +553,7 @@
           </g></svg></a
       ><span>A place to grow into what’s next.</span
       ><span>Made of people. Rooted in Padova.</span
-      ><a href="#">Back to the top ↑</a>
+      ><a data-i18n="footer.top" href="#">Back to the top ↑</a>
     </footer>
     <!-- application-script:start -->
     <script src="/reveal.js"></script>

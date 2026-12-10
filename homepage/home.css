@@ -33,6 +33,23 @@
 .vivaio-site .header nav {
   gap: clamp(16px, 2.4vw, 36px);
 }
+/* Language switch: a compact code linking to this page in the other language. */
+.vivaio-site .header .nav-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  color: #bfcab9;
+  font:
+    500 0.85rem/1 'DM Mono',
+    monospace;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+.vivaio-site .header .nav-lang:hover {
+  color: var(--lime);
+}
 .vivaio-site .header .nav-cta {
   color: var(--chalk);
   background: transparent;
@@ -808,5 +825,20 @@ html[data-motion='off'] .reveal-text .reveal-unit {
   .community-story p,
   .community-story .home-text-link {
     grid-column: 1 / -1;
+  }
+}
+/* Very narrow phones: keep logo, language switch, Events and Apply on one line. */
+@media (max-width: 400px) {
+  .vivaio-site .header .evolution-logo {
+    width: 92px;
+  }
+  .vivaio-site .header nav {
+    gap: 8px;
+  }
+  .vivaio-site .header .nav-lang {
+    min-width: 32px;
+  }
+  .vivaio-site .header .nav-cta {
+    padding: 8px 12px;
   }
 }

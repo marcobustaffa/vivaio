@@ -11,10 +11,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101810" />
     <meta
+      data-i18n-attr="content:confirm.meta.description"
       name="description"
       content="Apply to the Vivaio community. Tell us about yourself, your work, and what you want to explore."
     />
-    <title>Confirm your email — Vivaio</title>
+    <title data-i18n="confirm.meta.title">Confirm your email — Vivaio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +33,11 @@
   <body class="vivaio-site inside-page confirm-edition">
     <div class="site-masthead">
       <header class="header">
-        <a class="wordmark" href="/" aria-label="Vivaio home"
+        <a
+          data-i18n-attr="aria-label:nav.home"
+          class="wordmark"
+          href="/"
+          aria-label="Vivaio home"
           ><svg
             class="evolution-logo board-logo"
             viewBox="0 0 400 94"
@@ -55,27 +60,60 @@
               />
             </g></svg
         ></a>
-        <nav aria-label="Main navigation">
-          <a class="nav-event" href="/event/">Events</a
-          ><a class="nav-cta" href="/apply/" aria-current="page">Apply</a>
+        <nav data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+          <a class="nav-lang" data-lang-switch></a
+          ><a data-i18n="nav.events" class="nav-event" href="/event/">Events</a
+          ><a
+            data-i18n="nav.apply"
+            class="nav-cta"
+            href="/apply/"
+            aria-current="page"
+            >Apply</a
+          >
         </nav>
       </header>
     </div>
     <main class="destination">
-      <h1 data-reveal="letters">Confirm your email</h1>
+      <h1 data-i18n="confirm.title" data-reveal="letters">
+        Confirm your email
+      </h1>
       <!-- confirmation-controls:start -->
-      <p id="confirmation-status" role="status" aria-live="polite">
+      <p
+        data-i18n="confirm.status"
+        id="confirmation-status"
+        role="status"
+        aria-live="polite"
+      >
         Press the button to confirm your application email. Membership still
         requires staff approval.
       </p>
-      <button class="button" type="button" id="confirm-email">
+      <button
+        data-i18n="confirm.button"
+        class="button"
+        type="button"
+        id="confirm-email"
+      >
         Confirm email
       </button>
-      <button type="button" id="resend-link" class="button" hidden>
+      <button
+        data-i18n="confirm.resend"
+        type="button"
+        id="resend-link"
+        class="button"
+        hidden
+      >
         Send a new confirmation link
       </button>
-      <p><a href="/apply/">Back to the application form</a></p>
-      <noscript><p>Enable JavaScript to confirm your email.</p></noscript>
+      <p>
+        <a data-i18n="confirm.back" href="/apply/"
+          >Back to the application form</a
+        >
+      </p>
+      <noscript
+        ><p data-i18n="confirm.noscript">
+          Enable JavaScript to confirm your email.
+        </p></noscript
+      >
       <!-- confirmation-controls:end -->
     </main>
     <script src="/reveal.js"></script>

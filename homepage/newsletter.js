@@ -1,3 +1,6 @@
+const newsletterItalian = document.documentElement?.lang === 'it';
+const newsletterText = (en, it) => (newsletterItalian ? it : en);
+
 const newsletterForm = document.querySelector('#newsletter-form');
 
 if (newsletterForm) {
@@ -16,8 +19,14 @@ if (newsletterForm) {
     subscribeButton.disabled = true;
     newsletterEmail.readOnly = true;
     newsletterForm.setAttribute('aria-busy', 'true');
-    subscribeButton.textContent = 'Subscribing…';
-    newsletterStatus.textContent = 'Saving your subscription…';
+    subscribeButton.textContent = newsletterText(
+      'Subscribing…',
+      'Iscrizione in corso…',
+    );
+    newsletterStatus.textContent = newsletterText(
+      'Saving your subscription…',
+      'Stiamo salvando la tua iscrizione…',
+    );
     newsletterStatus.hidden = false;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
@@ -31,31 +40,51 @@ if (newsletterForm) {
       const result = await response.json();
       if (!response.ok || result.ok !== true) {
         const messages = {
-          400: 'Please enter a valid email address.',
-          429: 'Too many attempts. Please try again in a minute.',
+          400: newsletterText(
+            'Please enter a valid email address.',
+            'Inserisci un indirizzo email valido.',
+          ),
+          429: newsletterText(
+            'Too many attempts. Please try again in a minute.',
+            'Troppi tentativi. Riprova tra un minuto.',
+          ),
         };
         throw new Error(
           messages[response.status] ||
-            'Signup is temporarily unavailable. Please try again shortly.',
+            newsletterText(
+              'Signup is temporarily unavailable. Please try again shortly.',
+              'L’iscrizione non è disponibile al momento. Riprova tra poco.',
+            ),
         );
       }
-      newsletterStatus.textContent =
-        'You’re subscribed! We’ll keep you posted on Vivaio events.';
+      newsletterStatus.textContent = newsletterText(
+        'You’re subscribed! We’ll keep you posted on Vivaio events.',
+        'Iscrizione completata! Ti terremo aggiornato sugli eventi di Vivaio.',
+      );
       newsletterEmail.value = '';
     } catch (error) {
       newsletterStatus.textContent =
         error.name === 'AbortError'
-          ? 'The request timed out. Please try again.'
+          ? newsletterText(
+              'The request timed out. Please try again.',
+              'La richiesta ha impiegato troppo tempo. Riprova.',
+            )
           : error.name === 'TypeError'
-            ? 'We couldn’t connect. Please check your connection and try again.'
+            ? newsletterText(
+                'We couldn’t connect. Please check your connection and try again.',
+                'Non riusciamo a collegarci. Controlla la connessione e riprova.',
+              )
             : error instanceof SyntaxError
-              ? 'Signup is temporarily unavailable. Please try again shortly.'
+              ? newsletterText(
+                  'Signup is temporarily unavailable. Please try again shortly.',
+                  'L’iscrizione non è disponibile al momento. Riprova tra poco.',
+                )
               : error.message;
     } finally {
       clearTimeout(timeout);
       submitting = false;
       subscribeButton.disabled = false;
-      subscribeButton.textContent = 'Subscribe';
+      subscribeButton.textContent = newsletterText('Subscribe', 'Iscriviti');
       newsletterEmail.readOnly = false;
       newsletterForm.removeAttribute('aria-busy');
     }
