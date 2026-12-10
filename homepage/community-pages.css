@@ -19,7 +19,7 @@
   align-items: center;
   margin: 0;
   max-width: none;
-  padding-inline: max(var(--gutter), calc((100% - 1440px) / 2));
+  padding-inline: max(var(--gutter), calc((100% - var(--shell)) / 2));
 }
 .inside-page :is(.events-intro, .application-intro) h1,
 .inside-page .destination h1 {
@@ -57,7 +57,7 @@
 }
 .events-page :is(.event-filters, .events-panel, .events-newsletter),
 .apply-edition .application-layout {
-  width: min(calc(100% - var(--gutter) * 2), 1440px);
+  width: min(calc(100% - var(--gutter) * 2), var(--shell));
   margin-inline: auto;
 }
 .events-page .event-filters {
@@ -132,8 +132,21 @@
 .confirm-edition .button[hidden] {
   display: none;
 }
+/* The Luma link is dark at rest and lights up in the accent on hover. */
+.events-page .event-updates:not([hidden]) {
+  color: var(--chalk);
+  background: var(--studio);
+}
 .events-page .event-updates:hover {
-  background: #d7ff97;
+  color: var(--studio);
+  background: var(--lime);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .events-page .event-updates {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease;
+  }
 }
 .events-page [data-event-list='upcoming'] > .event-row:first-child::before {
   outline: 1px solid var(--olive);
