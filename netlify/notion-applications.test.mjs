@@ -76,14 +76,31 @@ describe('Notion page formatting', () => {
     ]);
   });
 
-  it('lays out every question and marks empty optional answers', () => {
-    const lines = text(pageBlocks(application));
-    expect(lines).toContain('Altro: A podcast');
-    expect(lines).toContain('Vivaio Talks');
-    expect(lines).toContain('First example');
-    expect(lines).toContain('Second example');
-    expect(lines).toContain('Who are you currently collaborating with?');
-    expect(lines.filter((line) => line === 'Nessuna risposta').length).toBe(2);
+  it('puts every answer in a single block', () => {
+    const blocks = pageBlocks(application);
+    expect(blocks).toHaveLength(1);
+    const [body] = text(blocks);
+    expect(body).toContain(
+      'Come ci ha conosciuto\nEvento, Altro: A podcast\nVivaio Talks\n\n',
+    );
+    expect(body).toContain('First example\n\nSecond example');
+    expect(body).toContain(application.proposal);
+    expect(body).toContain(
+      'Who are you currently collaborating with?\nNessuna risposta',
+    );
+    expect(body.match(/Nessuna risposta/g)).toHaveLength(2);
+  });
+
+  it('splits the body only beyond 100 text objects, losing nothing', () => {
+    const links = Array.from(
+      { length: 80 },
+      (_, index) => `https://example.com/${index}`,
+    ).join(' ');
+    const blocks = pageBlocks({ ...application, work_examples: links });
+    expect(blocks.length).toBeGreaterThan(1);
+    for (const { paragraph } of blocks)
+      expect(paragraph.rich_text.length).toBeLessThanOrEqual(100);
+    expect(text(blocks).join('')).toContain(links);
   });
 });
 
@@ -118,6 +135,7 @@ describe('syncApplications', () => {
       type: 'data_source_id',
       data_source_id: '42d1140a-76f9-81e5-a47c-000bdb4906b7',
     });
+    expect(create.body.children).toEqual(pageBlocks(application));
     expect(calls.at(-1).body).toEqual({
       p_application_id: application.id,
       p_notion_page_id: 'new-page-id',
@@ -130,20 +148,6 @@ describe('syncApplications', () => {
     expect(summary.linked).toBe(1);
     expect(calls.some((call) => call.path.endsWith('/v1/pages'))).toBe(false);
     expect(calls.at(-1).body.p_notion_page_id).toBe('existing-page');
-  });
-
-  it('appends blocks beyond the first 100', async () => {
-    const long = { ...application, proposal: 'para\n\n'.repeat(150) };
-    const { calls, clients } = fakeServices({ pending: [long] });
-    await syncApplications(clients);
-    const create = calls.find((call) => call.path.endsWith('/v1/pages'));
-    const append = calls.filter((call) => call.method === 'PATCH');
-    expect(create.body.children).toHaveLength(100);
-    expect(append.length).toBeGreaterThan(0);
-    expect(
-      create.body.children.length +
-        append.reduce((sum, call) => sum + call.body.children.length, 0),
-    ).toBe(pageBlocks(long).length);
   });
 
   it('stops the batch on rate limits and logs no answers', async () => {

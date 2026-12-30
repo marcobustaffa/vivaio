@@ -5,7 +5,7 @@
 export const NOTION_VERSION = '2025-09-03';
 const NOTION_API = 'https://api.notion.com/v1';
 const TEXT_LIMIT = 2000;
-const BLOCK_BATCH = 100;
+const RICH_TEXT_LIMIT = 100;
 
 const referralLabels = {
   member: 'Membro Vivaio',
@@ -18,32 +18,19 @@ const referralLabels = {
 };
 
 // Questions as the applicant read them on the form.
-const sections = [
-  {
-    heading: 'Il suo lavoro',
-    questions: [
-      [
-        'achievement',
-        'Which achievement, project, or product are you proudest of?',
-      ],
-      ['work_examples', 'Show us 2–3 examples of your best work'],
-    ],
-  },
-  {
-    heading: 'Cosa vuole esplorare',
-    questions: [
-      ['proposal', 'What would you like to explore at Vivaio?'],
-      [
-        'availability',
-        'Could you participate full-time within the next three months?',
-      ],
-      ['collaborators', 'Who are you currently collaborating with?'],
-    ],
-  },
-  {
-    heading: 'Altro',
-    questions: [['additional', 'Is there anything else you’d like to share?']],
-  },
+const questions = [
+  [
+    'achievement',
+    'Which achievement, project, or product are you proudest of?',
+  ],
+  ['work_examples', 'Show us 2–3 examples of your best work'],
+  ['proposal', 'What would you like to explore at Vivaio?'],
+  [
+    'availability',
+    'Could you participate full-time within the next three months?',
+  ],
+  ['collaborators', 'Who are you currently collaborating with?'],
+  ['additional', 'Is there anything else you’d like to share?'],
 ];
 
 function clip(value, limit = TEXT_LIMIT) {
@@ -85,34 +72,17 @@ export function richText(value) {
   return items;
 }
 
-const block = (type, value) => ({
-  object: 'block',
-  type,
-  [type]: { rich_text: richText(value) },
+const styled = (content, annotations) => ({
+  type: 'text',
+  text: { content },
+  annotations,
 });
 
-const noAnswer = {
-  object: 'block',
-  type: 'paragraph',
-  paragraph: {
-    rich_text: [
-      {
-        type: 'text',
-        text: { content: 'Nessuna risposta' },
-        annotations: { italic: true, color: 'gray' },
-      },
-    ],
-  },
-};
-
-function answerBlocks(value) {
-  const paragraphs = String(value ?? '')
-    .split(/\n\s*\n/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-  return paragraphs.length
-    ? paragraphs.map((paragraph) => block('paragraph', paragraph))
-    : [noAnswer];
+function answerText(value) {
+  const text = String(value ?? '').trim();
+  return text
+    ? richText(text)
+    : [styled('Nessuna risposta', { italic: true, color: 'gray' })];
 }
 
 function location(application) {
@@ -148,6 +118,9 @@ export function pageProperties(application) {
   };
 }
 
+// Notion's free plan limits the total number of blocks, and deleting them frees
+// nothing. The whole body is therefore one paragraph with line breaks; contact
+// details and the newsletter choice are only in the database properties.
 export function pageBlocks(application) {
   const referral = (application.referral ?? [])
     .map((key) =>
@@ -156,36 +129,27 @@ export function pageBlocks(application) {
         : referralLabels[key],
     )
     .filter(Boolean);
-  const blocks = [
-    block('heading_2', 'Contatti'),
-    block('bulleted_list_item', `Email: ${application.email}`),
-    block('bulleted_list_item', `Telefono: ${application.phone}`),
-    block('bulleted_list_item', `LinkedIn: ${application.linkedin}`),
-    block('bulleted_list_item', `Base: ${location(application)}`),
-    block('heading_2', 'Come ci ha conosciuto'),
-    ...referral.map((label) => block('bulleted_list_item', label)),
+  const source = [referral.join(', '), application.referral_context?.trim()]
+    .filter(Boolean)
+    .join('\n');
+  const entries = [
+    ['Come ci ha conosciuto', source],
+    ...questions.map(([field, question]) => [question, application[field]]),
   ];
-  if (application.referral_context?.trim()) {
-    blocks.push(block('quote', application.referral_context.trim()));
+  const items = entries.flatMap(([title, answer], index) => [
+    styled(`${index ? '\n\n' : ''}${title}\n`, { bold: true }),
+    ...answerText(answer),
+  ]);
+  // Notion accepts 100 text objects per block; only answers with dozens of
+  // links need a second one.
+  const blocks = [];
+  for (let start = 0; start < items.length; start += RICH_TEXT_LIMIT) {
+    blocks.push({
+      object: 'block',
+      type: 'paragraph',
+      paragraph: { rich_text: items.slice(start, start + RICH_TEXT_LIMIT) },
+    });
   }
-  for (const section of sections) {
-    blocks.push(block('heading_2', section.heading));
-    for (const [field, question] of section.questions) {
-      blocks.push(
-        block('heading_3', question),
-        ...answerBlocks(application[field]),
-      );
-    }
-  }
-  blocks.push(
-    { object: 'block', type: 'divider', divider: {} },
-    block(
-      'paragraph',
-      application.updates
-        ? 'Ha chiesto di ricevere aggiornamenti su eventi e novità di Vivaio.'
-        : 'Non ha chiesto di ricevere aggiornamenti.',
-    ),
-  );
   return blocks;
 }
 
@@ -253,18 +217,12 @@ async function findPage({ notion, dataSourceId }, id) {
 }
 
 async function createPage({ notion, dataSourceId }, application) {
-  const blocks = pageBlocks(application);
   const page = await notion('/pages', 'POST', {
     parent: { type: 'data_source_id', data_source_id: dataSourceId },
     icon: { type: 'emoji', emoji: '🌱' },
     properties: pageProperties(application),
-    children: blocks.slice(0, BLOCK_BATCH),
+    children: pageBlocks(application),
   });
-  for (let start = BLOCK_BATCH; start < blocks.length; start += BLOCK_BATCH) {
-    await notion(`/blocks/${page.id}/children`, 'PATCH', {
-      children: blocks.slice(start, start + BLOCK_BATCH),
-    });
-  }
   return page.id;
 }
 

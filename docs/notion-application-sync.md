@@ -13,6 +13,8 @@ Notion workspace. Supabase stays the source of truth.
   are skipped.
 - For each one it creates a Notion page: database properties for the contact
   details, source and newsletter choice, and a page body with every form answer.
+  The body is a single text block, because Notion's free plan limits the total
+  number of blocks and deleting them does not free any.
   New pages start with **Stato = Nuova**.
 - The Notion page ID is stored in `application_notion_pages`. Before creating a
   page, the sync looks up the `Application ID` property, so a crashed or repeated
